@@ -12,7 +12,7 @@ export default function ShowcaseSection() {
   const sectionRef = useRef(null)
 
   const stats = [
-    { target: 1, suffix: '+', label: 'Years experience' },
+    { target: 2, suffix: '+', label: 'Years experience' },
     { target: 3, suffix: '+', label: 'Projects completed' },
     { target: 3, suffix: '+', label: 'Happy clients Worldwide' },
     { target: 7, suffix: '+', label: 'Hackathon Winner' },

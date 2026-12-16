@@ -10,7 +10,7 @@ import HighlightsSection from './components/HighlightsSection'
 import ProcessSection from './components/ProcessSection'
 import BrandStorySection from './components/BrandStorySection'
 import AboutSection from './components/AboutSection'
-import TestimonialsSection from './components/TestimonialsSection'
+// import TestimonialsSection from './components/TestimonialsSection'
 import FAQSection from './components/FAQSection'
 import PricingSection from './components/PricingSection'
 import FooterSection from './components/FooterSection'
@@ -46,7 +46,7 @@ function HomePage() {
       <BrandStorySection />
       <PricingSection />
       <AboutSection />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <FAQSection />
       <FooterSection />
     </main>

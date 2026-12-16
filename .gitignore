@@ -24,3 +24,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Full-size Figma exports (the site uses the compressed copies in src/assets/case-studies)
+src/assets/Clubhouse/
+src/assets/Pawffy/
+src/assets/mworld/

@@ -3,47 +3,14 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { TransitionLink } from './PageTransitionContext'
-import taginMockup from '../assets/taginmockup.png'
-import sundarbanImg from '../assets/sundarban.png'
-import pawwfyImg from '../assets/pawwfy.png'
-import mworldImg from '../assets/mworld.png'
+import ProjectLink from './ProjectLink'
+import { projects } from '../data/projects'
 import shapeImg from '../assets/Shape.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function HighlightsSection() {
   const sectionRef = useRef(null)
-
-  const highlights = [
-    {
-      id: 1,
-      title: 'M-World',
-      img: mworldImg,
-      alt: 'M-World Digital Experience Mockup',
-      link: 'https://mworld.tech',
-    },
-    {
-      id: 3,
-      title: 'Sundarban',
-      img: sundarbanImg,
-      alt: 'Sundarban Eco Platform Mockup',
-      link: 'https://sundarban-portfolio.vercel.app',
-    },
-    {
-      id: 2,
-      title: 'TAG-IN',
-      img: taginMockup,
-      alt: 'TAG-IN Shoes Mockup',
-      link: 'https://tag-in-manufacture.vercel.app',
-    },
-    {
-      id: 4,
-      title: 'Pawffy',
-      img: pawwfyImg,
-      alt: 'Pawffy Pet Adoption App Mockup',
-      link: 'https://www.figma.com/design/9Llr3YgsLlpOyAHHw0QBbF/PAWFFY?node-id=0-1&t=MwW5KcQ92cfM00O7-1',
-    },
-  ]
 
   useGSAP(
     () => {
@@ -135,21 +102,21 @@ export default function HighlightsSection() {
 
         {/* 2x2 Highlights Grid */}
         <div className="highlights-grid grid grid-cols-1 md:grid-cols-2 gap-x-6 md:gap-x-8 gap-y-6 md:gap-y-8 w-full">
-          {highlights.map((item) => (
-            <a
-              key={item.id}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
+          {projects.map((item) => (
+            <ProjectLink
+              key={item.slug}
+              project={item}
               className="highlight-card group flex flex-col w-full text-black cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.02]"
             >
               {/* Image Box */}
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100 shadow-md">
-                <img
-                  src={item.img}
-                  alt={item.alt}
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                {item.img && (
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
               </div>
 
               {/* Title & Diagonal Arrow Bar below image */}
@@ -161,7 +128,7 @@ export default function HighlightsSection() {
                   ↗
                 </span>
               </div>
-            </a>
+            </ProjectLink>
           ))}
         </div>
 

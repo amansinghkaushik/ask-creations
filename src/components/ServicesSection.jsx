@@ -232,7 +232,7 @@ export default function ServicesSection() {
                 />
               </div>
               <div className="flex items-center">
-                <span className="underline underline-offset-4">Explore our services</span>
+                <span className="underline underline-offset-4">Explore my services</span>
               </div>
             </TransitionLink>
           </div>

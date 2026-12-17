@@ -14,12 +14,12 @@ export default function FAQSection() {
     {
       question: 'How does the pricing work?',
       answer:
-        'Our pricing reflects the experience, quality, and resources dedicated to each project and is therefore not subject to negotiation. For projects, we typically require 50% advance, with the remaining amount paid across mutually agreed milestones. Retainers are billed monthly.',
+        'My pricing reflects the experience, quality, and resources dedicated to each project and is therefore not subject to negotiation. For projects, I typically require 50% advance, with the remaining amount paid across mutually agreed milestones. Retainers are billed monthly.',
     },
     {
       question: 'What is your working hours?',
       answer:
-        'We operate Monday through Friday, 9:00 AM to 6:00 PM EST, with asynchronous communication available via Slack or email for urgent needs.',
+        'I work Monday through Friday, 9:00 AM to 6:00 PM EST, with asynchronous communication available via Slack or email for urgent needs.',
     },
     {
       question: 'How many revisions is included?',

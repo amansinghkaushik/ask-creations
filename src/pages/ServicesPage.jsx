@@ -53,7 +53,7 @@ export default function ServicesPage() {
             Services
           </h1>
           <p className="font-sans text-sm sm:text-base text-neutral-500 max-w-xs leading-relaxed md:pb-2">
-            Our design capabilities are applied with clarity and intent. Structured to support both focused work and long-term needs.
+            My design capabilities are applied with clarity and intent. Structured to support both focused work and long-term needs.
           </p>
         </div>
 

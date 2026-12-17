@@ -13,7 +13,7 @@ export default function ProcessSection() {
       number: '001',
       title: 'Design Sprints',
       description:
-        'We help you visualise your concept in a short time frame.',
+        'I help you visualise your concept in a short time frame.',
       icon: (
         <svg className="w-20 h-20 text-neutral-800 stroke-[1.2] fill-none" viewBox="0 0 100 100">
           <path d="M 20 65 Q 50 10, 80 65" stroke="currentColor" />
@@ -32,7 +32,7 @@ export default function ProcessSection() {
       number: '002',
       title: 'Strategic Design',
       description:
-        'We solve problems with strategic design.',
+        'I solve problems with strategic design.',
       icon: (
         <svg className="w-20 h-20 text-neutral-800 stroke-[1.2] fill-none" viewBox="0 0 100 100">
           <circle cx="40" cy="40" r="20" stroke="currentColor" />
@@ -48,7 +48,7 @@ export default function ProcessSection() {
       number: '003',
       title: 'Design Direction',
       description:
-        'We tactically expand your brand into the digital world.',
+        'I tactically expand your brand into the digital world.',
       icon: (
         <svg className="w-20 h-20 text-neutral-800 stroke-[1.2] fill-none" viewBox="0 0 100 100">
           <path d="M 35 65 L 35 45 L 50 35 L 50 45 L 65 30 L 60 25 L 75 25 L 75 40 L 70 35 L 55 50 L 55 65 Z" stroke="currentColor" />
@@ -61,7 +61,7 @@ export default function ProcessSection() {
       number: '004',
       title: 'Discovery Workshops',
       description:
-        "We facilitate workshops that fast track discovery of your brand's identity and direction.",
+        "I facilitate workshops that fast track discovery of your brand's identity and direction.",
       icon: (
         <svg className="w-20 h-20 text-neutral-800 stroke-[1.2] fill-none" viewBox="0 0 100 100">
           <line x1="50" y1="40" x2="35" y2="25" stroke="currentColor" />
@@ -203,7 +203,7 @@ export default function ProcessSection() {
           {/* Subtitle (Right Column) */}
           <div className="process-ref-subtitle lg:col-span-5 flex flex-col items-start lg:items-end justify-start h-full pt-2">
             <p className="font-sans font-normal text-base sm:text-lg text-neutral-600 leading-relaxed max-w-sm lg:text-left">
-              We don't just design, we partner with you to achieve measurable outcomes.
+              I don't just design, I partner with you to achieve measurable outcomes.
             </p>
           </div>
         </div>

@@ -9,7 +9,7 @@ import askLogo from '../assets/Asklogo.svg'
 gsap.registerPlugin(ScrollTrigger)
 
 const retainerFeatures = [
-  'Dedicated design team assigned to you',
+  'A dedicated designer on your work',
   'Priority execution & faster turnaround',
   'Continuous brand, product & web design',
   'Structured updates & communication',
@@ -157,7 +157,7 @@ export default function PricingSection() {
 
                 {/* Subtitle */}
                 <p className="font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  Integrated design teams.<br />
+                  Embedded in your workflow.<br />
                   Consistent output.<br />
                   Built for ongoing requirements.
                 </p>
@@ -172,7 +172,7 @@ export default function PricingSection() {
                   Monthly Design Retainers
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-md">
-                  Ongoing design support through a dedicated team integrated into your workflow. Built for companies that require continuous design output.
+                  Ongoing design support, working directly inside your workflow. Built for companies that require continuous design output.
                 </p>
               </div>
 

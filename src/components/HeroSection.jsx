@@ -189,7 +189,7 @@ export default function HeroSection({ ready = false }) {
         {/* Layer 1.85: Left Paragraph Aligned with Date/Time */}
         <div className="hero-left-para absolute left-4 sm:left-6 md:left-10 lg:left-12 top-[10%] sm:top-[10%] md:top-[10%] max-w-[50%] sm:max-w-[320px] md:max-w-[450px] lg:max-w-[600px] z-20 pointer-events-auto overflow-hidden">
           <p className="text-white/95 font-normal text-[11px] sm:text-xs md:text-sm lg:text-base leading-snug sm:leading-relaxed tracking-wide">
-            We Design Brands, Products and Digital experience for companies that refuse mediocrity. Creative precision. Enterprise Scale. Built to move Business forward.
+            I design brands, products and digital experiences for companies that refuse mediocrity. Creative precision, built to move business forward.
           </p>
         </div>
 
@@ -250,7 +250,7 @@ export default function HeroSection({ ready = false }) {
             <div className="flex flex-col items-end gap-1.5">
               <div className="flex items-center gap-2">
                 <span className="text-white text-[10px] sm:text-xs font-normal max-w-[140px] sm:max-w-[200px] text-right leading-tight">
-                  Schedule A <strong className="font-semibold text-white">15-Minute Call</strong> With Our Team To Discuss our Project
+                  Schedule A <strong className="font-semibold text-white">15-Minute Call</strong> With Me To Discuss Your Project
                 </span>
                 {/* Two Overlapping Circles */}
                 <div className="relative flex items-center shrink-0">
@@ -283,7 +283,7 @@ export default function HeroSection({ ready = false }) {
               {/* Avatar & Text Div */}
               <div className="flex items-center gap-3">
                 <span className="text-white text-base font-normal max-w-[250px] text-right leading-tight">
-                  Schedule A <strong className="font-semibold text-white">15-Minute Call</strong> With Our Team To Discuss our Project
+                  Schedule A <strong className="font-semibold text-white">15-Minute Call</strong> With Me To Discuss Your Project
                 </span>
                 {/* Two Overlapping Circles */}
                 <div className="relative flex items-center shrink-0">

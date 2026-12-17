@@ -14,8 +14,8 @@ export default function ShowcaseSection() {
   const stats = [
     { target: 2, suffix: '+', label: 'Years experience' },
     { target: 3, suffix: '+', label: 'Projects completed' },
-    { target: 3, suffix: '+', label: 'Happy clients Worldwide' },
-    { target: 7, suffix: '+', label: 'Hackathon Winner' },
+    { target: 3, suffix: '+', label: 'Happy clients' },
+    { target: 7, suffix: '+', label: 'Hackathon podium finishes' },
   ]
 
   const projects = [

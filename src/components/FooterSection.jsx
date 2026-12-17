@@ -89,7 +89,7 @@ export default function FooterSection() {
               Stay Connected
             </h3>
             <p className="text-neutral-400 font-clash text-sm leading-relaxed mb-6">
-              Subscribe for studio updates, design perspectives, and what's shaping our world.
+              Subscribe for new work, design perspectives, and what I'm exploring.
             </p>
 
             {/* Email Input & CTA Button */}

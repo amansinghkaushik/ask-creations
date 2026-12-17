@@ -30,7 +30,7 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="font-sans text-sm sm:text-base text-neutral-500 max-w-xs leading-relaxed md:pb-2">
-            A showcase of our design thinking and execution. Built to reflect our standards, process, and capability.
+            A showcase of my design thinking and execution. Built to reflect my standards, process, and capability.
           </p>
         </div>
 

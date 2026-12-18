@@ -93,13 +93,13 @@ export default function AboutSection() {
               My focus is creating experiences that feel expressive like art and functional like engineering.
             </p>
 
-            {/* Founder Signature Block */}
+            {/* Signature Block */}
             <div className="mt-2 sm:mt-3 pt-1">
               <span className="font-clash font-bold text-sm sm:text-base md:text-lg text-black block leading-none">
                 Aman Kaushik
               </span>
               <span className="font-sans font-medium text-xs md:text-sm text-neutral-500 block mt-1">
-                Founder
+                UI/UX &amp; Product Designer
               </span>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function AboutSection() {
             {/* B&W Portrait Photo Cutout resting FLUSH at bottom */}
             <img
               src={aboutPic}
-              alt="Aman Kaushik - Founder"
+              alt="Aman Kaushik, UI/UX and product designer"
               className="relative bottom-0 z-10 w-auto h-[128%] sm:h-[118%] md:h-[120%] max-w-none object-contain object-bottom pointer-events-none drop-shadow-xl"
             />
           </div>

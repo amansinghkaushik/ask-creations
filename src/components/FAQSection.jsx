@@ -17,17 +17,17 @@ export default function FAQSection() {
         'My pricing reflects the experience, quality, and resources dedicated to each project and is therefore not subject to negotiation. For projects, I typically require 50% advance, with the remaining amount paid across mutually agreed milestones. Retainers are billed monthly.',
     },
     {
-      question: 'What is your working hours?',
+      question: 'What are your working hours?',
       answer:
-        'I work Monday through Friday, 9:00 AM to 6:00 PM EST, with asynchronous communication available via Slack or email for urgent needs.',
+        'I work Monday through Friday, 9:00 AM to 6:00 PM IST (UTC+5:30), with asynchronous communication available via Slack or email for urgent needs.',
     },
     {
-      question: 'How many revisions is included?',
+      question: 'How many revisions are included?',
       answer:
         'Each project scope includes 2 comprehensive revision rounds per milestone stage to ensure every detail matches your brand standards perfectly.',
     },
     {
-      question: 'How long does a typical project takes?',
+      question: 'How long does a typical project take?',
       answer:
         'Depending on the complexity, standard brand identity or web design projects typically take between 3 to 6 weeks from kick-off to final delivery.',
     },

@@ -73,32 +73,28 @@ export default function FooterSection() {
 
           {/* Middle Column: Navigation Links */}
           <div className="lg:col-span-3 grid grid-cols-2 gap-y-3 gap-x-6 text-sm font-clash font-semibold text-white/90 pt-1">
-            <a href="#home" className="hover:text-[#FF3D3D] transition-colors">Home</a>
-            <a href="#style-guide" className="hover:text-[#FF3D3D] transition-colors">Style Guide</a>
-            <a href="#work" className="hover:text-[#FF3D3D] transition-colors">Work</a>
-            <a href="#components" className="hover:text-[#FF3D3D] transition-colors">Components</a>
-            <a href="#about" className="hover:text-[#FF3D3D] transition-colors">About</a>
-            <a href="#licenses" className="hover:text-[#FF3D3D] transition-colors">Licenses</a>
-            <a href="#contact" className="hover:text-[#FF3D3D] transition-colors">Contact</a>
-            <a href="#changelog" className="hover:text-[#FF3D3D] transition-colors">Changelog</a>
+            <TransitionLink to="/" className="hover:text-[#FF3D3D] transition-colors">Home</TransitionLink>
+            <TransitionLink to="/projects" className="hover:text-[#FF3D3D] transition-colors">Projects</TransitionLink>
+            <TransitionLink to="/services" className="hover:text-[#FF3D3D] transition-colors">Services</TransitionLink>
+            <TransitionLink to="/contact" className="hover:text-[#FF3D3D] transition-colors">Contact</TransitionLink>
           </div>
 
           {/* Right Column: Newsletter Form */}
           <div className="lg:col-span-4 flex flex-col items-start w-full pt-1 lg:pt-0">
             <h3 className="font-clash font-bold text-xl text-white mb-2">
-              Stay Connected
+              Open to work
             </h3>
             <p className="text-neutral-400 font-clash text-sm leading-relaxed mb-6">
-              Subscribe for new work, design perspectives, and what I'm exploring.
+              Available for full-time UI/UX roles and freelance projects. Based in Delhi NCR, working remotely worldwide.
             </p>
 
-            {/* Email Input & CTA Button */}
-            <div className="w-full flex items-center gap-3">
-              <input
-                type="email"
-                placeholder="E-mail"
-                className="bg-transparent border-b border-neutral-700 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-white w-full transition-colors"
-              />
+            <div className="w-full flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:amansinghkaushik8@gmail.com"
+                className="font-clash font-semibold text-sm text-white border-b border-neutral-700 py-3 hover:border-white transition-colors"
+              >
+                amansinghkaushik8@gmail.com
+              </a>
               <TransitionLink
                 to="/contact"
                 className="bg-white text-black font-clash font-bold text-xs uppercase px-6 py-3.5 hover:bg-[#FF3D3D] hover:text-white transition-colors shrink-0"
@@ -112,8 +108,8 @@ export default function FooterSection() {
 
         {/* Social Links Row */}
         <div className="flex items-center gap-6 text-xs sm:text-sm font-clash font-semibold text-white/90 mb-4">
-          <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
-            Twitter(X)
+          <a href="https://www.behance.net/amankaushik12" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
+            Behance
           </a>
           <a href="https://www.instagram.com/aman_singh_kaushik_/" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
             Instagram

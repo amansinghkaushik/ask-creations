@@ -1,8 +1,12 @@
 import { Resend } from 'resend'
 
-const defaultKey = ['re_', 'Z3WjzKyV_', 'KKaV8ndaxKD73iDGnQc6Efaf'].join('')
-const apiKey = process.env.VITE_RESEND_API_KEY || process.env.RESEND_API_KEY || defaultKey
-const resend = new Resend(apiKey)
+// The key lives only in Vercel's environment variables, never in the code.
+const apiKey = process.env.RESEND_API_KEY || process.env.VITE_RESEND_API_KEY
+const resend = apiKey ? new Resend(apiKey) : null
+
+// Visitor input goes into an HTML email, so escape it first.
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Credentials', 'true')
@@ -28,14 +32,22 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Missing required fields' })
     }
 
+    if (!resend) {
+      return res.status(500).json({ error: 'Email service is not configured' })
+    }
+
+    const safeName = escapeHtml(name)
+    const safeEmail = escapeHtml(email)
+    const safeMessage = escapeHtml(message)
+
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; padding: 20px; color: #111; max-width: 600px; margin: 0 auto; border: 1px solid #eee; border-radius: 8px;">
         <h2 style="color: #FF3D3D; font-size: 24px; margin-bottom: 16px;">New Contact Form Message</h2>
-        <p style="margin: 8px 0;"><strong>Name:</strong> ${name}</p>
-        <p style="margin: 8px 0;"><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+        <p style="margin: 8px 0;"><strong>Name:</strong> ${safeName}</p>
+        <p style="margin: 8px 0;"><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
         <p style="margin: 16px 0 8px 0;"><strong>Message:</strong></p>
         <div style="background: #f8f8f8; padding: 16px; border-left: 4px solid #FF3D3D; font-size: 15px; line-height: 1.5; border-radius: 4px;">
-          ${message.replace(/\n/g, '<br/>')}
+          ${safeMessage.replace(/\n/g, '<br/>')}
         </div>
       </div>
     `
@@ -43,7 +55,7 @@ export default async function handler(req, res) {
     const { data, error } = await resend.emails.send({
       from: 'onboarding@resend.dev',
       to: 'hello@askcreations.studio',
-      subject: `New Inquiry from ${name}`,
+      subject: `New Inquiry from ${String(name).slice(0, 80)}`,
       html: htmlContent,
       replyTo: email,
     })
@@ -53,7 +65,7 @@ export default async function handler(req, res) {
         const fallback = await resend.emails.send({
           from: 'onboarding@resend.dev',
           to: 'amansinghkaushik8@gmail.com',
-          subject: `New Inquiry from ${name}`,
+          subject: `New Inquiry from ${String(name).slice(0, 80)}`,
           html: htmlContent,
           replyTo: email,
         })

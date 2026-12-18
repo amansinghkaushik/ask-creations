@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { TransitionLink, usePageTransition } from '../components/PageTransitionContext'
 import { getSlides, projects } from '../data/projects'
+import MotionSection from '../components/MotionSection'
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
@@ -44,14 +45,16 @@ function CaseStudy({ project }) {
       <div className="pt-14 max-w-[1400px] mx-auto">
         {slides.length > 0 ? (
           slides.map((src, i) => (
-            <img
-              key={src}
-              src={src}
-              alt={`${project.title} case study, slide ${i + 1} of ${slides.length}`}
-              loading={i < 2 ? 'eager' : 'lazy'}
-              decoding="async"
-              className="block w-full h-auto"
-            />
+            <Fragment key={src}>
+              <img
+                src={src}
+                alt={`${project.title} case study, slide ${i + 1} of ${slides.length}`}
+                loading={i < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                className="block w-full h-auto"
+              />
+              {project.motion && i + 1 === project.motion.insertAfter && <MotionSection motion={project.motion} />}
+            </Fragment>
           ))
         ) : (
           <p className="py-40 text-center text-neutral-400 font-sans">Case study coming soon.</p>

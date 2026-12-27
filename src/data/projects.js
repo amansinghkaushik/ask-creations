@@ -39,7 +39,7 @@ export const projects = [
         { title: 'Blur-and-fade transitions', text: 'Screens enter and switch with a soft blur and opacity fade, so moving between tabs feels continuous.' },
         { title: 'Glass, with an off switch', text: 'Frosted glass cards add depth. A Glass effects toggle gives older phones a faster, simpler look.' },
         { title: 'Rewards that feel earned', text: 'Streaks, holding maintenance and reaching goals open a reward pop-up that celebrates the moment.' },
-        { title: 'One primary action', text: 'The centre button always logs weight, on every screen, so the core habit is one tap away.' },
+        { title: 'One button, two habits', text: 'The + button logs weight or food, depending on the page you\u2019re on. A toggle switches between them.' },
         { title: 'Haptics and a ruler picker', text: 'Weight is set on a scrolling ruler with haptic feedback, plus steps for fine changes.' },
         { title: 'Gesture shortcuts', text: 'Swipe a weigh-in to delete it, and scrub the chart to read any day\u2019s weight and calories.' },
       ],

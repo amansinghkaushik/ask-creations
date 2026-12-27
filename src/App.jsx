@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import ManifestoSection from './components/ManifestoSection'
@@ -21,17 +21,14 @@ import CaseStudyPage from './pages/CaseStudyPage'
 import Preloader from './components/Preloader'
 import { PageTransitionProvider } from './components/PageTransitionContext'
 
-function HomePage() {
-  const [heroReady, setHeroReady] = useState(false)
-  const [preloaderFinished, setPreloaderFinished] = useState(false)
-
+function HomePage({ heroReady, preloaderFinished, onStartWipe, onPreloaderComplete }) {
   return (
     <main className="min-h-screen w-full bg-white relative">
       {/* Preloader — sits above everything, fires heroReady on wipe start and unmounts on complete */}
       {!preloaderFinished && (
         <Preloader
-          onStartWipe={() => setHeroReady(true)}
-          onComplete={() => setPreloaderFinished(true)}
+          onStartWipe={onStartWipe}
+          onComplete={onPreloaderComplete}
         />
       )}
 
@@ -54,10 +51,25 @@ function HomePage() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  // Only run the preloader on initial entry at '/'; returning from other routes skips it.
+  const [heroReady, setHeroReady] = useState(() => pathname !== '/')
+  const [preloaderFinished, setPreloaderFinished] = useState(() => pathname !== '/')
+
   return (
     <PageTransitionProvider>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/"
+          element={
+            <HomePage
+              heroReady={heroReady}
+              preloaderFinished={preloaderFinished}
+              onStartWipe={() => setHeroReady(true)}
+              onPreloaderComplete={() => setPreloaderFinished(true)}
+            />
+          }
+        />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<CaseStudyPage />} />
         <Route path="/services" element={<ServicesPage />} />

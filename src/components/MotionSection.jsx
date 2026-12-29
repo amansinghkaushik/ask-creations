@@ -40,14 +40,14 @@ export default function MotionSection({ motion }) {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#050505] text-white px-6 sm:px-12 lg:px-20 py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-[#050505] text-white px-6 sm:px-10 xl:px-14 py-16 lg:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 h-[720px] w-[720px] rounded-full blur-[140px] opacity-25"
         style={{ background: accent }}
       />
 
-      <div className="relative grid gap-14 lg:grid-cols-[1fr_auto] lg:gap-20 items-center">
+      <div className="relative grid gap-12 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-12 items-center">
         <div className="max-w-2xl">
           <p className="font-clash font-semibold text-xs uppercase tracking-[0.2em]" style={{ color: accent }}>
             {eyebrow}
@@ -93,8 +93,8 @@ export default function MotionSection({ motion }) {
           )}
         </div>
 
-        <div className="justify-self-center order-first lg:order-none">
-          <div className="relative w-[280px] sm:w-[320px] rounded-[3rem] bg-[#1a1a1a] p-3 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10">
+        <div className="justify-self-center order-first xl:order-none">
+          <div className="relative w-[260px] sm:w-[290px] rounded-[3rem] bg-[#1a1a1a] p-3 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10">
             <video
               ref={videoRef}
               src={video}

@@ -25,6 +25,14 @@ export const projects = [
     img: getSlides('metric')[0],
     alt: 'Metric weight and calorie tracking app',
     caseStudy: true,
+    description:
+      'A weight and calorie tracker that treats both as equals. Weigh in with a tactile dial, log meals in two taps, and let workouts from Apple Health and Health Connect earn back calories.',
+    meta: [
+      { label: 'Client', value: 'Self-initiated' },
+      { label: 'Category', value: 'Health & Fitness' },
+      { label: 'Services', value: 'Product Design · React Native' },
+      { label: 'Year', value: '2026' },
+    ],
     // Live recording of the built app, shown after this many slides.
     motion: {
       insertAfter: 3,
@@ -56,8 +64,51 @@ export const projects = [
       ],
     },
   },
-  { slug: 'clubhouse', title: 'Clubhouse', img: getSlides('clubhouse')[0], alt: 'Clubhouse creative collaboration app', caseStudy: true },
-  { slug: 'mworld', title: 'M-World', img: mworldImg, alt: 'M-World mockup', caseStudy: true, liveUrl: 'https://mworld.tech' },
-  { slug: 'pawffy', title: 'Pawffy', img: pawwfyImg, alt: 'Pawffy mockup', caseStudy: true },
+  {
+    slug: 'clubhouse',
+    title: 'Clubhouse',
+    img: getSlides('clubhouse')[0],
+    alt: 'Clubhouse creative collaboration app',
+    caseStudy: true,
+    description:
+      'A creative collaboration platform helping musicians, filmmakers, designers, and visual artists discover collaborators, find opportunities, and showcase their work.',
+    meta: [
+      { label: 'Client', value: 'Self-initiated' },
+      { label: 'Category', value: 'Artist Collaboration' },
+      { label: 'Services', value: 'Web & App Design' },
+      { label: 'Year', value: '2026' },
+    ],
+  },
+  {
+    slug: 'mworld',
+    title: 'M-World',
+    img: mworldImg,
+    alt: 'M-World mockup',
+    caseStudy: true,
+    liveUrl: 'https://mworld.tech',
+    description:
+      'An AI-powered autonomous business platform that turns a founder\u2019s idea into an operating workspace with connected departments, workflows, and AI agents.',
+    meta: [
+      { label: 'Client', value: 'M-World' },
+      { label: 'Category', value: 'AI Autonomous Platform' },
+      { label: 'Services', value: 'Product Design · Visual System' },
+      { label: 'Year', value: '2026' },
+    ],
+  },
+  {
+    slug: 'pawffy',
+    title: 'Pawffy',
+    img: pawwfyImg,
+    alt: 'Pawffy mockup',
+    caseStudy: true,
+    description:
+      'An all-in-one pet care platform connecting pet parents with trusted groomers, trainers, vets, walkers, and adoption services across customer and provider apps.',
+    meta: [
+      { label: 'Client', value: 'Pawffy' },
+      { label: 'Category', value: 'Pet Services Platform' },
+      { label: 'Services', value: 'Mobile UI · UX · Branding' },
+      { label: 'Scope', value: 'Customer & Provider App' },
+    ],
+  },
   { slug: 'sundarban', title: 'Sundarban', img: sundarbanImg, alt: 'Sundarban mockup', liveUrl: 'https://sundarban-portfolio.vercel.app' },
 ]

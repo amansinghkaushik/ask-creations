@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import shapeImg from '../assets/Shape.png'
+import { TransitionLink } from './PageTransitionContext'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -99,8 +100,8 @@ export default function FAQSection() {
 
           {/* CTA Link with Shape Icon in #FF3D3D matching ServicesSection */}
           <div className="mt-6 flex items-center">
-            <a
-              href="#contact"
+            <TransitionLink
+              to="/contact#contact"
               className="text-[#FF3D3D] font-clash font-semibold text-sm tracking-wide inline-flex items-center gap-1 hover:text-black transition-colors group"
             >
               <div className="self-start flex items-center justify-center shrink-0">
@@ -121,7 +122,7 @@ export default function FAQSection() {
               <div className="flex items-center">
                 <span className="underline underline-offset-4">Get in touch</span>
               </div>
-            </a>
+            </TransitionLink>
           </div>
         </div>
 

@@ -20,6 +20,7 @@ import ServicesPage from './pages/ServicesPage'
 import CaseStudyPage from './pages/CaseStudyPage'
 import Preloader from './components/Preloader'
 import { PageTransitionProvider } from './components/PageTransitionContext'
+import PageMeta from './components/PageMeta'
 
 function HomePage({ heroReady, preloaderFinished, onStartWipe, onPreloaderComplete }) {
   return (
@@ -58,6 +59,7 @@ export default function App() {
 
   return (
     <PageTransitionProvider>
+      <PageMeta />
       <Routes>
         <Route
           path="/"

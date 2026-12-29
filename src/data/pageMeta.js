@@ -1,0 +1,35 @@
+// Title and description for each route. index.html repeats the home entry.
+export const pageMeta = {
+  '/': {
+    title: 'Ask Creations | Brand, Product & Web Design Studio',
+    description: 'Aman Kaushik designs brands, products and digital experiences. UI/UX, web and brand design from Delhi NCR, working worldwide.',
+  },
+  '/projects': {
+    title: 'Design Projects & Case Studies | Ask Creations',
+    description: 'Selected product, app, web and brand design work by Aman Kaushik, including Metric, Clubhouse, M-World and Pawffy.',
+  },
+  '/services': {
+    title: 'UI/UX, Web & Brand Design Services | Ask Creations',
+    description: 'Branding, app design, web design and more. Monthly design retainers and fixed-scope projects from Ask Creations.',
+  },
+  '/contact': {
+    title: 'Contact Ask Creations | Start a Design Project',
+    description: 'Tell Aman Kaushik about your design project. Based in Delhi NCR, working remotely worldwide. Replies within 24 hours.',
+  },
+  '/projects/metric': {
+    title: 'Metric: Calorie Tracker App Design | Ask Creations',
+    description: 'Case study: a weight and calorie tracking app, designed in Figma and built in React Native.',
+  },
+  '/projects/clubhouse': {
+    title: 'Clubhouse: Collaboration App Design | Ask Creations',
+    description: 'Case study: web and app design for a platform where musicians, filmmakers, designers and artists find collaborators.',
+  },
+  '/projects/mworld': {
+    title: 'M-World: AI Platform Product Design | Ask Creations',
+    description: 'Case study: product design and visual system for an AI-powered autonomous business platform.',
+  },
+  '/projects/pawffy': {
+    title: 'Pawffy: Pet Care App UI/UX Design | Ask Creations',
+    description: 'Case study: mobile UI, UX and branding for a pet care platform with customer and provider apps.',
+  },
+}

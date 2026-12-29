@@ -13,7 +13,7 @@ function Navbar() {
   const location = useLocation()
   const isSubPage = location.pathname !== '/'
   const isServices = location.pathname.startsWith('/services')
-  const alwaysBlack = isServices || ['/projects', '/privacy'].includes(location.pathname)
+  const alwaysBlack = isServices || location.pathname.startsWith('/blog') || ['/projects', '/privacy'].includes(location.pathname)
   const showsPrices = isServices || !isSubPage
 
   useEffect(() => {
@@ -118,6 +118,14 @@ function Navbar() {
               onClick={() => setIsOpen(false)}
             >
               Services
+              <span className="absolute -bottom-1 md:-bottom-1.5 left-0 h-[3px] md:h-[1.5px] w-full origin-left scale-x-0 bg-[#FF3D3D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+            </TransitionLink>
+            <TransitionLink
+              to="/blog"
+              className="group relative text-4xl md:text-[16px] font-semibold transition-colors duration-300 hover:text-[#FF3D3D] whitespace-nowrap"
+              onClick={() => setIsOpen(false)}
+            >
+              Blog
               <span className="absolute -bottom-1 md:-bottom-1.5 left-0 h-[3px] md:h-[1.5px] w-full origin-left scale-x-0 bg-[#FF3D3D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
             </TransitionLink>
             <TransitionLink

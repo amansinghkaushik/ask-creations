@@ -20,6 +20,8 @@ const notSure = {
   answer: 'Most clients are unsure at the start. Tell me about your business, your audience, your competitors and any designs you like, and I will suggest what to make first.',
 }
 
+const revisions = { question: 'How many revisions are included?', answer: 'You get 2 revision rounds per milestone stage.' }
+
 // One page per priority service, at /services/<slug>. Starting prices are in currency.js.
 // Every claim here comes from Aman: see the notes in my-site/experience.md before changing one.
 export const servicePages = [
@@ -30,7 +32,8 @@ export const servicePages = [
     eyebrow: 'Freelance app designer',
     heading: 'Mobile app design, from first flow to finished app',
     intro: 'I design iOS and Android apps for founders and product teams, and I can build them too. I come from an engineering background, so I look for where an app is losing people before I change how it looks.',
-    startScope: 'for one main user flow',
+    startScope: 'for one complete task in your app, up to 10 app pages',
+    guide: { to: '/blog/freelance-app-designer-cost', text: 'See what you get for that price' },
     story: {
       title: 'Why I made my own app',
       text: [
@@ -42,8 +45,9 @@ export const servicePages = [
       { title: 'User flows', text: 'The path from first open to the main task, mapped before I draw any screens.' },
       { title: 'Every screen', text: 'Designed in Figma, including the empty, error and loading states.' },
       { title: 'Design system', text: 'Colours, type, spacing and reusable components, so new screens match the old ones.' },
+      { title: 'Try it on your phone', text: 'Your pages linked together, so you can tap through the app before anyone builds it.' },
     ],
-    extras: 'a clickable prototype and building the app.',
+    extras: 'animation and building the app.',
     work: [
       work('metric', 0, 'My own weight and calorie tracker. I designed it in Figma and built it in React Native.'),
       work('pawffy', 0, 'Nearly 200 phone screens, including light and dark versions, for pet owners and the people who care for their pets.'),
@@ -52,6 +56,7 @@ export const servicePages = [
     faqs: [
       { question: 'Do you design for both iOS and Android?', answer: 'Yes. Metric, for example, was built for Android and also runs on iPhone.' },
       { question: 'Can you improve an app that already exists?', answer: 'Yes. Send me a link or some screenshots and tell me where people get stuck. I look at the flow first, then the screens.' },
+      revisions,
       notSure,
       timeZones,
       terms,
@@ -86,6 +91,7 @@ export const servicePages = [
     faqs: [
       { question: 'How long does a website take?', answer: 'Usually 3 to 6 weeks from kick-off to final delivery, depending on how complex it is. If your deadline is too tight to do the work properly, I will tell you early.' },
       { question: 'Can you redesign my current website?', answer: 'Yes. Send me the link and tell me what is not working. I look at where visitors drop off first, then at the design.' },
+      revisions,
       notSure,
       timeZones,
       terms,
@@ -119,7 +125,7 @@ export const servicePages = [
     ],
     faqs: [
       { question: 'How long does a brand identity take?', answer: 'Usually 3 to 6 weeks from kick-off to final delivery, depending on the scope.' },
-      { question: 'How many revisions are included?', answer: 'You get 2 revision rounds per milestone stage.' },
+      revisions,
       { question: 'What kind of work do you turn down?', answer: 'Projects that have to be finished in a day. If you want to be the next Apple, the budget and the time have to match the ambition.' },
       notSure,
       timeZones,

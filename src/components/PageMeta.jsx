@@ -25,6 +25,9 @@ export default function PageMeta() {
     setTag('meta[property="og:title"]', 'meta', { property: 'og:title', content: meta.title })
     setTag('meta[property="og:description"]', 'meta', { property: 'og:description', content: meta.description })
 
+    setTag('meta[property="og:type"]', 'meta', { property: 'og:type', content: meta.type ?? 'website' })
+    setTag('meta[property="og:image"]', 'meta', { property: 'og:image', content: meta.image ?? `${SITE_URL}/og-image.jpg` })
+
     if (known) {
       const url = SITE_URL + path
       document.head.querySelector('meta[name="robots"]')?.remove()

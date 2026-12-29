@@ -1,0 +1,255 @@
+/* Styles for blog articles. The article HTML lives in src/content/blog. */
+.article {
+  font-size: 18px;
+  line-height: 1.65;
+
+  & > * {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  p {
+    margin-top: 18px;
+    margin-bottom: 18px;
+  }
+  a {
+    text-decoration: underline;
+  }
+  h2, .glance caption {
+    font-family: 'Clash Display',-apple-system,sans-serif;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(28px,3.6vw,38px);
+    line-height: 1.12;
+    margin-top: 80px;
+    margin-bottom: 18px;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 4px;
+  }
+  h3+p {
+    margin-top: 0;
+    color: #404040;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    color: #525252;
+  }
+  a:focus-visible {
+    outline: 2px solid;
+    outline-offset: 3px;
+  }
+  .tldr {
+    border-left: 4px solid #0a0a0a;
+    padding-left: 22px;
+    font-size: 20px;
+    margin-top: 40px;
+  }
+  figure {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+  & > figure {
+    max-width: 1000px;
+  }
+  figcaption {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #525252;
+    margin-top: 14px;
+    max-width: 680px;
+  }
+  .stage {
+    background: #f7f7f7;
+    border-radius: 20px;
+    padding: 44px;
+  }
+  .stage ul, .stage ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .phone, .people, .stack {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .fig li>span {
+    display: block;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    margin-top: 12px;
+  }
+  .ten ol {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 36px 32px;
+  }
+  .versions ul, .steps ol {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 36px;
+  }
+  .sum {
+    margin: 32px 0 0;
+    font-size: 22px;
+  }
+  .rates ul {
+    display: grid;
+    gap: 26px;
+  }
+  .rates li {
+    display: grid;
+    grid-template-columns: 250px 1fr 74px;
+    gap: 18px;
+    align-items: center;
+  }
+  .rates li>.who {
+    margin: 0;
+  }
+  .who small {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #525252;
+  }
+  .rates li>.track {
+    display: block;
+    margin: 0;
+    height: 24px;
+  }
+  .bar {
+    display: block;
+    height: 24px;
+    border-radius: 0 4px 4px 0;
+  }
+  .rates strong {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sides .stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+  }
+  .side {
+    width: 210px;
+    text-align: center;
+  }
+  .side .phone {
+    width: 150px;
+    margin: 0 auto 16px;
+  }
+  .side span, .side strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .side span {
+    color: #525252;
+  }
+  .arrow {
+    width: 56px;
+    flex: none;
+  }
+  .cover {
+    margin-top: 0;
+  }
+  .cover img, .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+  }
+  .photo:has([src*=pawffy]) {
+    max-width: 760px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid #d4d4d4;
+  }
+  thead th {
+    border-bottom: 2px solid #0a0a0a;
+  }
+  .glance {
+    margin-top: 44px;
+  }
+  .glance caption {
+    text-align: left;
+    font-size: 24px;
+    padding-bottom: 8px;
+  }
+  .glance th {
+    width: 36%;
+  }
+
+  @media (max-width: 700px) {
+    font-size: 17px;
+    .stage {
+      padding: 24px 18px;
+      border-radius: 16px;
+    }
+    .ten ol {
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px 16px;
+    }
+    .versions ul, .steps ol {
+      grid-template-columns: repeat(2,1fr);
+      gap: 28px 24px;
+    }
+    .versions .phone, .steps svg {
+      max-width: 120px;
+    }
+    .fig li>span {
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .rates li {
+      grid-template-columns: 1fr 64px;
+      gap: 6px 12px;
+    }
+    .rates li>.who {
+      grid-column: 1/-1;
+    }
+    .sides .stage {
+      gap: 12px;
+    }
+    .side .phone {
+      width: 96px;
+    }
+    .side span, .side strong {
+      font-size: 14px;
+    }
+    .arrow {
+      width: 28px;
+    }
+    h2 {
+      margin-top: 60px;
+    }
+    table {
+      font-size: 15px;
+    }
+    .glance th {
+      width: 40%;
+    }
+  }
+}

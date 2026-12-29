@@ -26,6 +26,8 @@ function page(path, meta, { known }) {
   html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
   html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`)
+  if (meta.type) html = replaceOnce(html, /<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${meta.type}" />`)
+  if (meta.image) html = replaceOnce(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${meta.image}" />`)
   const tags = known
     ? `<link rel="canonical" href="${SITE_URL}${path}" />\n    <meta property="og:url" content="${SITE_URL}${path}" />`
     : '<meta name="robots" content="noindex" />'

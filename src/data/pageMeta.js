@@ -1,3 +1,5 @@
+import { posts } from './posts'
+
 // Title and description for each route. index.html repeats the home entry.
 export const SITE_URL = 'https://askcreations.studio'
 
@@ -7,6 +9,16 @@ export const notFoundMeta = {
 }
 
 export const pageMeta = {
+  '/blog': {
+    title: 'Design Blog: Costs, Process & Apps | Ask Creations',
+    description: 'Plain answers about app, web and brand design from Aman Kaushik, a freelance designer: what it costs, how it works and what to ask.',
+  },
+  ...Object.fromEntries(
+    posts.map(({ slug, metaTitle, description }) => [
+      `/blog/${slug}`,
+      { title: metaTitle, description, type: 'article', image: `${SITE_URL}/blog/${slug}/share.jpg` },
+    ]),
+  ),
   '/': {
     title: 'Ask Creations | Brand, Product & Web Design Studio',
     description: 'Aman Kaushik designs brands, products and digital experiences. UI/UX, web and brand design from Delhi NCR, working worldwide.',

@@ -59,6 +59,11 @@ export default function ServiceDetailPage() {
             </TransitionLink>
             <p className="font-sans text-sm text-neutral-700">From <strong className="font-semibold text-black">{price(START_PRICES[page.slug])}</strong> {page.startScope}</p>
           </div>
+          {page.guide && (
+            <TransitionLink to={page.guide.to} className="inline-block font-sans text-sm underline underline-offset-4 mt-5 hover:text-[#FF3D3D] transition-colors">
+              {page.guide.text}
+            </TransitionLink>
+          )}
           <CurrencyNote className="font-sans text-xs text-neutral-500 mt-4" />
         </header>
 

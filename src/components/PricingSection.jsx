@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { CurrencyNote, useCurrency } from './CurrencyContext'
 import { TransitionLink } from './PageTransitionContext'
-import { START_PRICES } from '../data/currency'
+import { RETAINER_PRICE, START_PRICES } from '../data/currency'
 import shapeImg from '../assets/Shape.png'
 import askLogo from '../assets/Asklogo.svg'
 
@@ -36,7 +36,7 @@ const CheckIcon = () => (
 
 export default function PricingSection() {
   const sectionRef = useRef(null)
-  const { price } = useCurrency()
+  const { currency, price } = useCurrency()
 
   useGSAP(
     () => {
@@ -181,13 +181,19 @@ export default function PricingSection() {
 
               {/* Price */}
               <div className="py-4 my-2 border-b border-neutral-200/80">
-                <p className="font-sans text-[11px] text-neutral-500 mb-1 uppercase tracking-widest">Starting from</p>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-clash font-semibold text-4xl sm:text-5xl leading-none tracking-tight text-black">
-                    {price(20000)}
-                  </span>
-                  <span className="font-clash font-normal text-sm text-neutral-500">/ month</span>
-                </div>
+                {currency === 'INR' ? (
+                  <>
+                    <p className="font-sans text-[11px] text-neutral-500 mb-1 uppercase tracking-widest">Starting from</p>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-clash font-semibold text-4xl sm:text-5xl leading-none tracking-tight text-black">
+                        {price(RETAINER_PRICE)}
+                      </span>
+                      <span className="font-clash font-normal text-sm text-neutral-500">/ month</span>
+                    </div>
+                  </>
+                ) : (
+                  <p className="font-clash font-semibold text-3xl sm:text-4xl leading-none tracking-tight text-black">Price on request</p>
+                )}
               </div>
 
               {/* 2-col Feature grid */}

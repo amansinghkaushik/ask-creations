@@ -59,7 +59,7 @@ export default function ServiceDetailPage() {
             </TransitionLink>
             <p className="font-sans text-sm text-neutral-700">From <strong className="font-semibold text-black">{price(START_PRICES[page.slug])}</strong> {page.startScope}</p>
           </div>
-          <CurrencyNote setIn={['INR', 'USD']} className="font-sans text-xs text-neutral-500 mt-4" />
+          <CurrencyNote className="font-sans text-xs text-neutral-500 mt-4" />
         </header>
 
         <section className="pb-16 md:pb-24">

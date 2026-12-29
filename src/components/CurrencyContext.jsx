@@ -71,9 +71,9 @@ export function CurrencySwitcher() {
 }
 
 // Says when prices are converted. Shows nothing for the currencies they are set in.
-export function CurrencyNote({ className, setIn = ['INR'] }) {
+export function CurrencyNote({ className }) {
   const { currency, date } = useCurrency()
-  if (setIn.includes(currency)) return null
+  if (currency === 'INR' || currency === 'USD') return null
   const day = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   return <p className={className}>Approximate {currency} prices, converted at the {day} rate.</p>
 }

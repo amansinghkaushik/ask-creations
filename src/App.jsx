@@ -55,8 +55,8 @@ function HomePage({ heroReady, preloaderFinished, onStartWipe, onPreloaderComple
 export default function App() {
   const { pathname } = useLocation()
   // Only run the preloader on initial entry at '/'; returning from other routes skips it.
-  const [heroReady, setHeroReady] = useState(() => pathname !== '/')
-  const [preloaderFinished, setPreloaderFinished] = useState(() => pathname !== '/')
+  const [heroReady, setHeroReady] = useState(() => import.meta.env.SSR || pathname !== '/')
+  const [preloaderFinished, setPreloaderFinished] = useState(() => import.meta.env.SSR || pathname !== '/')
 
   return (
     <PageTransitionProvider>

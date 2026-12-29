@@ -1,0 +1,46 @@
+// Writes one HTML file per route, so page text and tags are readable without JavaScript.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
+import { notFoundMeta, pageMeta, render, SITE_URL } from '../dist-ssr/entry-server.js'
+
+const template = await readFile('dist/index.html', 'utf8')
+const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+
+function replaceOnce(html, pattern, value) {
+  if (!pattern.test(html)) throw new Error(`prerender: ${pattern} not found in index.html`)
+  return html.replace(pattern, () => value)
+}
+
+function page(path, meta, { known }) {
+  const title = escape(meta.title)
+  const description = escape(meta.description)
+
+  // Images and videos wait until needed, so they do not compete with the app's JavaScript.
+  const body = render(path)
+    .replace(/<link rel="preload" as="image"[^>]*>/g, '')
+    .replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ')
+    .replace(/<video ([^>]*)>/g, (_, attributes) => `<video preload="none" ${attributes.replace(/\s*autoplay=""/i, '')}>`)
+
+  let html = template
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`)
+  html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
+  html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
+  html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`)
+  const tags = known
+    ? `<link rel="canonical" href="${SITE_URL}${path}" />\n    <meta property="og:url" content="${SITE_URL}${path}" />`
+    : '<meta name="robots" content="noindex" />'
+  html = replaceOnce(html, /<\/head>/, `    ${tags}\n  </head>`)
+  return replaceOnce(html, /<div id="root"><\/div>/, `<div id="root" data-prerendered>${body}</div>`)
+}
+
+async function write(file, html) {
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, html)
+  console.log(`prerendered ${file}`)
+}
+
+for (const [path, meta] of Object.entries(pageMeta)) {
+  await write(path === '/' ? 'dist/index.html' : `dist${path}.html`, page(path, meta, { known: true }))
+}
+await write('dist/404.html', page('/404', notFoundMeta, { known: false }))
+await rm('dist-ssr', { recursive: true, force: true })

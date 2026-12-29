@@ -51,6 +51,14 @@
       }
     </script>
     <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700,500,400&display=swap" rel="stylesheet" />
+    <!-- The pre-rendered text is for readers without JavaScript; the app replaces it on load. -->
+    <style>.js #root[data-prerendered] { display: none; }</style>
+    <noscript><style>#root .pointer-events-none.fixed.bg-black { display: none; }</style></noscript>
+    <script>
+      document.documentElement.classList.add('js');
+      // If the app never starts, show the pre-rendered page instead of a blank screen.
+      setTimeout(function () { document.documentElement.classList.remove('js'); }, 10000);
+    </script>
   </head>
   <body class="min-h-screen overflow-x-hidden antialiased">
     <div id="root"></div>

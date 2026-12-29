@@ -21,6 +21,7 @@ import CaseStudyPage from './pages/CaseStudyPage'
 import Preloader from './components/Preloader'
 import { PageTransitionProvider } from './components/PageTransitionContext'
 import PageMeta from './components/PageMeta'
+import NotFoundPage from './pages/NotFoundPage'
 
 function HomePage({ heroReady, preloaderFinished, onStartWipe, onPreloaderComplete }) {
   return (
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="/projects/:slug" element={<CaseStudyPage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </PageTransitionProvider>
   )

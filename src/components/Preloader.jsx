@@ -141,14 +141,14 @@ export default function Preloader({ onStartWipe, onComplete }) {
         </div>
 
         {/* ASK CREATIONS — per-letter clip animation */}
-        <h1
+        <div
           className="font-clash font-semibold tracking-[0.18em] leading-none select-none"
         >
           <SplitText
             text="skcreations"
             className="text-white text-2xl sm:text-3xl md:text-5xl"
           />
-        </h1>
+        </div>
       </div>
 
       {/* Designed by me tag */}

@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react'
 import shapeImg from '../assets/Shape.png'
 import avatarSarah from '../assets/AvatarSarah.png'
 import avatarMarcus from '../assets/AvatarMarcus.png'
-import avatarImg from '../assets/AvatarImg.jpeg'
+import avatarImg from '../assets/AvatarImg.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 

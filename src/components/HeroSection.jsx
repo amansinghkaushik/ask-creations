@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import heroImg from '../assets/HeroImg.png'
-import AvatarImg from '../assets/AvatarImg.jpeg'
+import heroImg from '../assets/HeroImg.webp'
+import AvatarImg from '../assets/AvatarImg.webp'
 import { TransitionLink } from './PageTransitionContext'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -142,13 +142,15 @@ export default function HeroSection({ ready = false }) {
       ref={containerRef}
       className="relative z-0 w-full h-[100dvh] bg-[#FF3D3D] overflow-hidden flex flex-col justify-end select-none pt-20"
     >
+      <h1 className="sr-only">Ask Creations: brand, product and web design by Aman Kaushik</h1>
+
       {/* Hero Content Wrapper */}
       <div className="relative w-full h-full flex flex-col justify-end">
         {/* Layer 1: Crisp Clear Background Hero Cutout Image (0 Blur: z-10) */}
         <div className="absolute bottom-[-160px] left-[50%] -translate-x-1/2 h-[140vh] md:h-[150vh] lg:h-[150vh] z-10 pointer-events-none flex items-end justify-center">
           <img
             src={heroImg}
-            alt="Hero Cutout Background"
+            alt=""
             className="hero-image-bg h-full w-auto max-w-none object-contain object-bottom"
           />
         </div>
@@ -255,7 +257,7 @@ export default function HeroSection({ ready = false }) {
                 {/* Two Overlapping Circles */}
                 <div className="relative flex items-center shrink-0">
                   <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-white shadow-lg z-10 shrink-0">
-                    <img src={AvatarImg} alt="Avatar" className="w-full h-full object-cover" />
+                    <img src={AvatarImg} alt="" className="w-full h-full object-cover" />
                   </div>
                   <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black text-white flex items-center justify-center z-0 -ml-4 sm:-ml-5 shrink-0 shadow-md">
                     <svg className="w-4 h-4 sm:w-5 sm:h-5 stroke-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -288,7 +290,7 @@ export default function HeroSection({ ready = false }) {
                 {/* Two Overlapping Circles */}
                 <div className="relative flex items-center shrink-0">
                   <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-lg z-10 shrink-0">
-                    <img src={AvatarImg} alt="Avatar" className="w-full h-full object-cover" />
+                    <img src={AvatarImg} alt="" className="w-full h-full object-cover" />
                   </div>
                   <div className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center z-0 -ml-6 shrink-0 shadow-md">
                     <svg className="w-6 h-6 stroke-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

@@ -286,7 +286,19 @@ function CaseStudy({ project }) {
                 <p className="py-40 text-center text-neutral-400 font-sans">Case study coming soon.</p>
               )}
 
-              <nav className="flex items-center justify-between gap-4 py-12 mt-4 border-t border-white/10">
+              <div className="flex flex-col items-center gap-6 py-16 mt-4 border-t border-white/10 text-center">
+                <p className="font-clash font-medium text-2xl sm:text-3xl tracking-tight">
+                  Have a project in mind?
+                </p>
+                <TransitionLink
+                  to="/contact"
+                  className="bg-white text-black font-clash font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-4 hover:bg-[#FF3D3D] hover:text-white transition-colors"
+                >
+                  Work with me
+                </TransitionLink>
+              </div>
+
+              <nav className="flex items-center justify-between gap-4 py-12 border-t border-white/10">
                 <TransitionLink to="/projects" className={linkClass}>
                   ← All projects
                 </TransitionLink>

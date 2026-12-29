@@ -121,9 +121,9 @@ export default function ContactSection() {
         <div className="contact-left flex flex-col items-start gap-10">
 
           {/* Headline */}
-          <h2 className="font-clash font-medium text-[64px] sm:text-[80px] md:text-[96px] lg:text-[108px] leading-[0.9] tracking-tight text-white -mt-4">
+          <h1 className="font-clash font-medium text-[64px] sm:text-[80px] md:text-[96px] lg:text-[108px] leading-[0.9] tracking-tight text-white -mt-4">
             GET IN<br />TOUCH
-          </h2>
+          </h1>
 
           {/* Divider */}
           <div className="w-full border-t border-white/10" />

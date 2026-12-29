@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import ShowcaseImg1 from '../assets/ShowcaseImg1.png'
-import ShowcaseImg3 from '../assets/ShowcaseImg3.png'
+import ShowcaseImg1 from '../assets/ShowcaseImg1.webp'
+import ShowcaseImg3 from '../assets/ShowcaseImg3.webp'
 import logomotionVideo from '../assets/logomotion-720p.mp4'
 
 gsap.registerPlugin(ScrollTrigger)

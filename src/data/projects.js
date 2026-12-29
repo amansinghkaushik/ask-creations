@@ -1,6 +1,6 @@
-import sundarbanImg from '../assets/sundarban.png'
-import pawwfyImg from '../assets/pawwfy.png'
-import mworldImg from '../assets/mworld.png'
+import sundarbanImg from '../assets/sundarban.webp'
+import pawwfyImg from '../assets/pawwfy.webp'
+import mworldImg from '../assets/mworld.webp'
 import metricMotion from '../assets/metric/metric-motion.mp4'
 import metricPoster from '../assets/metric/metric-motion-poster.jpg'
 

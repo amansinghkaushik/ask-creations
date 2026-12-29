@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import CreativeImg from '../assets/CreativeImg.png'
+import CreativeImg from '../assets/CreativeImg.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 

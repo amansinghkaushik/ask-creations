@@ -1,4 +1,11 @@
 // Title and description for each route. index.html repeats the home entry.
+export const SITE_URL = 'https://askcreations.studio'
+
+export const notFoundMeta = {
+  title: 'Page not found | Ask Creations',
+  description: 'This page does not exist or has moved.',
+}
+
 export const pageMeta = {
   '/': {
     title: 'Ask Creations | Brand, Product & Web Design Studio',

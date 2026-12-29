@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import aboutPic from '../assets/About me Picture.png'
+import aboutPic from '../assets/About me Picture.webp'
 import shapeImg from '../assets/Shape.png'
 
 gsap.registerPlugin(ScrollTrigger)

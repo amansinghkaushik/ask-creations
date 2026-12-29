@@ -239,16 +239,24 @@ function CaseStudy({ project }) {
                 </dl>
               )}
 
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 font-clash font-semibold text-xs uppercase tracking-[0.16em] text-white hover:text-[#FF3D3D] transition-colors"
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <TransitionLink
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 font-clash font-semibold text-xs uppercase tracking-[0.16em] text-white hover:text-[#FF3D3D] transition-colors"
                 >
-                  Live site ↗
-                </a>
-              )}
+                  Work with me →
+                </TransitionLink>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-clash font-semibold text-xs uppercase tracking-[0.16em] text-white hover:text-[#FF3D3D] transition-colors"
+                  >
+                    Live site ↗
+                  </a>
+                )}
+              </div>
             </div>
 
             <div className="hidden lg:flex items-center justify-between pt-6 border-t border-white/10">

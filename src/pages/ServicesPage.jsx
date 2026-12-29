@@ -15,19 +15,29 @@ import PackagingImg from '../assets/Packaging.webp'
 import DigitalMarketingImg from '../assets/DigitalMarketing.webp'
 import EcommerceImg from '../assets/Ecommerce.webp'
 import PhotographyImg from '../assets/Photography.webp'
+import BrandingImgSmall from '../assets/services/Branding-800.webp'
+import pawwfyImgSmall from '../assets/services/pawwfy-800.webp'
+import PresentationImgSmall from '../assets/services/Presentation-800.webp'
+import SocialMediaImgSmall from '../assets/services/Socialmedia-800.webp'
+import CorporateImgSmall from '../assets/services/Corporates-800.webp'
+import PackagingImgSmall from '../assets/services/Packaging-800.webp'
+import taginMockupSmall from '../assets/services/taginmockup-800.webp'
+import DigitalMarketingImgSmall from '../assets/services/DigitalMarketing-800.webp'
+import EcommerceImgSmall from '../assets/services/Ecommerce-800.webp'
+import PhotographyImgSmall from '../assets/services/Photography-800.webp'
 
-// All 10 services matching ServicesSection
+// All 10 services. `small` is an 800px version for phones; `width` is the full image's pixel width. matching ServicesSection
 const services = [
-  { id: 1, name: 'Branding', tagline: 'Where brands find their voice', img: BrandingImg },
-  { id: 2, name: 'App Design', tagline: 'Intuitive & human-centered mobile experiences', img: pawwfyImg },
-  { id: 3, name: 'Presentation', tagline: 'High-stakes pitch decks that win deals', img: PresentationImg },
-  { id: 4, name: 'Social Media', tagline: 'Engaging content & visual campaign strategy', img: SocialMediaImg },
-  { id: 5, name: 'Corporate', tagline: 'Enterprise-level brand identity systems', img: CorporateImg },
-  { id: 6, name: 'Packaging', tagline: 'Tactile product packaging that stands out on shelves', img: PackagingImg },
-  { id: 7, name: 'Web Design', tagline: 'High-converting interactive web experiences', img: taginMockup },
-  { id: 8, name: 'Digital Marketing', tagline: 'Data-driven growth & performance creative', img: DigitalMarketingImg },
-  { id: 9, name: 'E-Commerce', tagline: 'Seamless online store purchasing flows', img: EcommerceImg },
-  { id: 10, name: 'Photography', tagline: 'Cinematic product & editorial portraiture', img: PhotographyImg },
+  { id: 1, name: 'Branding', tagline: 'Where brands find their voice', img: BrandingImg, small: BrandingImgSmall, width: 1254 },
+  { id: 2, name: 'App Design', tagline: 'Intuitive & human-centered mobile experiences', img: pawwfyImg, small: pawwfyImgSmall, width: 1024 },
+  { id: 3, name: 'Presentation', tagline: 'High-stakes pitch decks that win deals', img: PresentationImg, small: PresentationImgSmall, width: 1920 },
+  { id: 4, name: 'Social Media', tagline: 'Engaging content & visual campaign strategy', img: SocialMediaImg, small: SocialMediaImgSmall, width: 1080 },
+  { id: 5, name: 'Corporate', tagline: 'Enterprise-level brand identity systems', img: CorporateImg, small: CorporateImgSmall, width: 1600 },
+  { id: 6, name: 'Packaging', tagline: 'Tactile product packaging that stands out on shelves', img: PackagingImg, small: PackagingImgSmall, width: 1080 },
+  { id: 7, name: 'Web Design', tagline: 'High-converting interactive web experiences', img: taginMockup, small: taginMockupSmall, width: 1280 },
+  { id: 8, name: 'Digital Marketing', tagline: 'Data-driven growth & performance creative', img: DigitalMarketingImg, small: DigitalMarketingImgSmall, width: 1080 },
+  { id: 9, name: 'E-Commerce', tagline: 'Seamless online store purchasing flows', img: EcommerceImg, small: EcommerceImgSmall, width: 1080 },
+  { id: 10, name: 'Photography', tagline: 'Cinematic product & editorial portraiture', img: PhotographyImg, small: PhotographyImgSmall, width: 1080 },
 ]
 
 export default function ServicesPage() {
@@ -59,7 +69,7 @@ export default function ServicesPage() {
 
         {/* 2-col card grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-          {services.map((service) => (
+          {services.map((service, i) => (
             <a
               key={service.id}
               href="/contact"
@@ -68,7 +78,12 @@ export default function ServicesPage() {
               {/* Image */}
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100 shadow-sm">
                 <img
-                  src={service.img}
+                  src={service.small}
+                  srcSet={`${service.small} 800w, ${service.img} ${service.width}w`}
+                  sizes="(min-width: 1440px) 640px, (min-width: 640px) 48vw, 92vw"
+                  width={800}
+                  height={600}
+                  loading={i < 2 ? 'eager' : 'lazy'}
                   alt={service.name}
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />

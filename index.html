@@ -2,22 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.cookiehub.eu/c2/7c561c33.js"></script>
-    <script type="text/javascript">
-      document.addEventListener("DOMContentLoaded", function(event) {
-        var cpm = {};
-        window.cookiehub.load(cpm);
-      });
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PTBNNF0TCG"></script>
+    <!-- Google tag: everything stays denied until CookieHub reports the visitor's choice. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        security_storage: 'granted',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 2000
+      });
       gtag('js', new Date());
-
       gtag('config', 'G-PTBNNF0TCG');
+
+      function loadCookieHub() {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', loadCookieHub);
+        } else {
+          window.cookiehub.load({});
+        }
+      }
     </script>
+    <script async src="https://cdn.cookiehub.eu/c2/7c561c33.js" onload="loadCookieHub()"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PTBNNF0TCG"></script>
     <link rel="icon" type="image/svg+xml" href="/Asklogo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ask Creations | Brand, Product &amp; Web Design Studio</title>
@@ -50,7 +61,7 @@
         ]
       }
     </script>
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700,500,400&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <!-- The pre-rendered text is for readers without JavaScript; the app replaces it on load. -->
     <style>.js #root[data-prerendered] { display: none; }</style>
     <noscript><style>#root .pointer-events-none.fixed.bg-black { display: none; }</style></noscript>

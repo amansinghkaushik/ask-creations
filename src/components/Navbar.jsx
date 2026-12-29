@@ -127,6 +127,16 @@ function Navbar() {
             </TransitionLink>
           </div>
 
+          {/* Mobile: contact link outside the menu on inner pages */}
+          {isSubPage && location.pathname !== '/contact' && !isOpen && (
+            <TransitionLink
+              to="/contact"
+              className="md:hidden flex h-11 items-center font-clash text-sm font-semibold whitespace-nowrap hover:text-[#FF3D3D] transition-colors"
+            >
+              Contact
+            </TransitionLink>
+          )}
+
           <div className="transition-all duration-400 ease-in-out z-50 shrink-0">
             <MenuButton
               variant={isOpen ? 'open' : 'closed'}

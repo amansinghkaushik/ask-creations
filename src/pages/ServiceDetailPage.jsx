@@ -6,16 +6,17 @@ import FAQSection from '../components/FAQSection'
 import FooterSection from '../components/FooterSection'
 import { TransitionLink } from '../components/PageTransitionContext'
 import ProjectLink from '../components/ProjectLink'
+import { START_PRICES } from '../data/currency'
 import { SITE_URL } from '../data/pageMeta'
 import { cardImage } from '../data/projects'
 import { servicePages } from '../data/servicePages'
 import NotFoundPage from './NotFoundPage'
 
 const steps = [
-  { title: 'Talk', text: 'A 15-minute call about your goals, timeline and budget.' },
-  { title: 'Scope', text: 'A clear list of what you get, the milestones and a fixed scope.' },
-  { title: 'Design', text: 'You see work at each milestone, with 2 revision rounds per stage.' },
-  { title: 'Handover', text: 'Organised files your team or developer can use straight away.' },
+  { title: 'Talk', text: 'A 15-minute call about your vision, your audience and your competitors. Bring any designs you like.' },
+  { title: 'Scope', text: 'A written list of what you get, the milestones and the price. If your deadline is too tight, I will say so here.' },
+  { title: 'Design', text: 'You see the work at each milestone and get 2 revision rounds per stage. Clear, honest feedback helps most here.' },
+  { title: 'Handover', text: 'Organised Figma files for your team or developer, or the finished build if we agreed on one.' },
 ]
 
 export default function ServiceDetailPage() {
@@ -56,9 +57,9 @@ export default function ServiceDetailPage() {
             <TransitionLink to="/contact" className="bg-black text-white font-clash font-semibold text-sm px-7 py-4 hover:bg-[#FF3D3D] transition-colors">
               Discuss your project
             </TransitionLink>
-            <p className="font-sans text-sm text-neutral-700">Projects start from <strong className="font-semibold text-black">{price(55000)}</strong></p>
+            <p className="font-sans text-sm text-neutral-700">From <strong className="font-semibold text-black">{price(START_PRICES[page.slug])}</strong> {page.startScope}</p>
           </div>
-          <CurrencyNote className="font-sans text-xs text-neutral-500 mt-4" />
+          <CurrencyNote setIn={['INR', 'USD']} className="font-sans text-xs text-neutral-500 mt-4" />
         </header>
 
         <section className="pb-16 md:pb-24">
@@ -83,15 +84,29 @@ export default function ServiceDetailPage() {
         </section>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 py-16 md:py-24 border-t border-neutral-200">
+          <h2 className="lg:col-span-4 font-clash font-medium text-3xl sm:text-4xl tracking-tight">{page.story.title}</h2>
+          <div className="lg:col-span-8 max-w-2xl space-y-5 font-sans text-base sm:text-lg text-neutral-700 leading-relaxed">
+            {page.story.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        </section>
+
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 py-16 md:py-24 border-t border-neutral-200">
           <h2 className="lg:col-span-4 font-clash font-medium text-3xl sm:text-4xl tracking-tight">What you get</h2>
-          <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-            {page.deliverables.map(({ title, text }) => (
-              <div key={title}>
-                <dt className="font-sans font-semibold text-lg">{title}</dt>
-                <dd className="font-sans text-base text-neutral-600 leading-relaxed mt-1">{text}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="lg:col-span-8">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+              {page.deliverables.map(({ title, text }) => (
+                <div key={title}>
+                  <dt className="font-sans font-semibold text-lg">{title}</dt>
+                  <dd className="font-sans text-base text-neutral-600 leading-relaxed mt-1">{text}</dd>
+                </div>
+              ))}
+            </dl>
+            {page.extras && (
+              <p className="font-sans text-base text-neutral-600 leading-relaxed mt-10 pt-6 border-t border-neutral-200">
+                <strong className="font-semibold text-black">Available as extras, quoted up front:</strong> {page.extras}
+              </p>
+            )}
+          </div>
         </section>
       </div>
 

@@ -21,15 +21,15 @@ export const pageMeta = {
   },
   '/services/app-design': {
     title: 'Freelance Mobile App Designer | Ask Creations',
-    description: 'iOS and Android app design for founders and product teams: user flows, UI, design systems and prototypes. Working with clients worldwide.',
+    description: 'iOS and Android app design for founders and product teams, by a designer who can build the app too. See Metric and Pawffy.',
   },
   '/services/web-design': {
     title: 'Freelance Web Designer for Startups | Ask Creations',
-    description: 'Website and landing page design for startups and growing companies, on phone and desktop. Typical projects take 3 to 6 weeks.',
+    description: 'Websites and landing pages for startups, phone layout included. I can build the site too. Projects usually take 3 to 6 weeks.',
   },
   '/services/branding': {
     title: 'Freelance Brand Identity Designer | Ask Creations',
-    description: 'Logo, colour, type and brand guidelines for new companies and products. Work directly with a freelance designer, worldwide.',
+    description: 'Logo, colours, type and brand guidelines for new companies and products, by the designer behind the Pawffy and M-World brands.',
   },
   '/contact': {
     title: 'Contact Ask Creations | Start a Design Project',

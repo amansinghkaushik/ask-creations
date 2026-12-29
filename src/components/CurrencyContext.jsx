@@ -42,7 +42,7 @@ export function CurrencyProvider({ children }) {
   }
 
   return (
-    <CurrencyContext.Provider value={{ currency, chooseCurrency, date, price: (rupees) => formatPrice(rupees, currency, rates) }}>
+    <CurrencyContext.Provider value={{ currency, chooseCurrency, date, price: (amount) => formatPrice(amount, currency, rates) }}>
       {children}
     </CurrencyContext.Provider>
   )
@@ -70,10 +70,10 @@ export function CurrencySwitcher() {
   )
 }
 
-// Says where a converted price comes from. Shows nothing for rupees.
-export function CurrencyNote({ className }) {
+// Says when prices are converted. Shows nothing for the currencies they are set in.
+export function CurrencyNote({ className, setIn = ['INR'] }) {
   const { currency, date } = useCurrency()
-  if (currency === 'INR') return null
+  if (setIn.includes(currency)) return null
   const day = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-  return <p className={className}>Approximate {currency} prices, converted from INR at the {day} rate.</p>
+  return <p className={className}>Approximate {currency} prices, converted at the {day} rate.</p>
 }

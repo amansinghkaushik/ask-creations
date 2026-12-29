@@ -1,5 +1,13 @@
-// Prices are set in rupees. Every other currency is converted from them.
+// A price is either rupees (converted for everyone else) or { inr, usd }: one price for India and
+// one for overseas, where the dollar price is converted to the other currencies.
 export const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'AUD', 'CAD', 'SGD']
+
+// What a one-time project starts from.
+export const START_PRICES = {
+  'app-design': { inr: 85000, usd: 1500 },
+  'web-design': { inr: 60000, usd: 1200 },
+  branding: { inr: 55000, usd: 900 },
+}
 
 // Used until live rates arrive, or if they cannot be loaded.
 export const FALLBACK = {
@@ -23,8 +31,9 @@ export function currencyForTimeZone(zone = '') {
 }
 
 // Converted prices are rounded to the nearest 5, since they are a guide and not a quote.
-export function formatPrice(rupees, currency, rates) {
-  const amount = currency === 'INR' ? rupees : Math.round((rupees * rates[currency]) / 5) * 5
+export function formatPrice(price, currency, rates) {
+  const { inr, usd } = typeof price === 'number' ? { inr: price, usd: price * rates.USD } : price
+  const amount = currency === 'INR' ? inr : Math.round((usd * rates[currency]) / rates.USD / 5) * 5
   return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US', {
     style: 'currency',
     currency,

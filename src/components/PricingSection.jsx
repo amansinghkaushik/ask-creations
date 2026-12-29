@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { CurrencyNote, useCurrency } from './CurrencyContext'
 import { TransitionLink } from './PageTransitionContext'
+import { START_PRICES } from '../data/currency'
 import shapeImg from '../assets/Shape.png'
 import askLogo from '../assets/Asklogo.svg'
 
@@ -241,7 +242,7 @@ export default function PricingSection() {
 
               {/* Right: 2-col Feature grid spans 2 cols */}
               <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
-                {projectFeatures(price(55000)).map((feat, i) => (
+                {projectFeatures(price(START_PRICES.branding)).map((feat, i) => (
                   <div key={i} className="flex items-start gap-2">
                     <CheckIcon />
                     <span className="font-sans text-xs sm:text-sm text-neutral-400 leading-snug">{feat}</span>

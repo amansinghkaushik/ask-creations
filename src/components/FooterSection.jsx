@@ -90,10 +90,10 @@ export default function FooterSection() {
 
             <div className="w-full flex flex-wrap items-center gap-3">
               <a
-                href="mailto:amansinghkaushik8@gmail.com"
+                href="mailto:aman@askcreations.studio"
                 className="font-clash font-semibold text-sm text-white border-b border-neutral-700 py-3 hover:border-white transition-colors"
               >
-                amansinghkaushik8@gmail.com
+                aman@askcreations.studio
               </a>
               <TransitionLink
                 to="/contact"

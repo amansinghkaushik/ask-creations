@@ -139,10 +139,10 @@ export default function ContactSection() {
                 </svg>
               </div>
               <a
-                href="mailto:amansinghkaushik8@gmail.com"
+                href="mailto:aman@askcreations.studio"
                 className="font-clash font-medium text-base sm:text-lg text-white/70 hover:text-[#FF3D3D] transition-colors duration-300 tracking-tight"
               >
-                amansinghkaushik8@gmail.com
+                aman@askcreations.studio
               </a>
             </div>
 

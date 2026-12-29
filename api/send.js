@@ -53,24 +53,14 @@ export default async function handler(req, res) {
     `
 
     const { data, error } = await resend.emails.send({
-      from: 'onboarding@resend.dev',
-      to: 'hello@askcreations.studio',
+      from: 'ASK Creations Website <website@askcreations.studio>',
+      to: 'aman@askcreations.studio',
       subject: `New Inquiry from ${String(name).slice(0, 80)}`,
       html: htmlContent,
       replyTo: email,
     })
 
     if (error) {
-      if (error.message && error.message.includes('amansinghkaushik8@gmail.com')) {
-        const fallback = await resend.emails.send({
-          from: 'onboarding@resend.dev',
-          to: 'amansinghkaushik8@gmail.com',
-          subject: `New Inquiry from ${String(name).slice(0, 80)}`,
-          html: htmlContent,
-          replyTo: email,
-        })
-        return res.status(200).json({ success: true, data: fallback.data })
-      }
       return res.status(400).json({ error: error.message })
     }
 

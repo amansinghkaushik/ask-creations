@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { CurrencyNote, useCurrency } from './CurrencyContext'
 import { TransitionLink } from './PageTransitionContext'
 import shapeImg from '../assets/Shape.png'
 import askLogo from '../assets/Asklogo.svg'
@@ -17,9 +18,9 @@ const retainerFeatures = [
   'Consistent quality across deliverables',
 ]
 
-const projectFeatures = [
+const projectFeatures = (minimum) => [
   'Clearly defined scope & deliverables',
-  'Minimum engagement starting ₹55,000',
+  `Minimum engagement starting ${minimum}`,
   'Fixed timeline, milestone-based execution',
   'Professional coordination & delivery',
   'Highly responsive project support',
@@ -34,6 +35,7 @@ const CheckIcon = () => (
 
 export default function PricingSection() {
   const sectionRef = useRef(null)
+  const { price } = useCurrency()
 
   useGSAP(
     () => {
@@ -181,7 +183,7 @@ export default function PricingSection() {
                 <p className="font-sans text-[11px] text-neutral-500 mb-1 uppercase tracking-widest">Starting from</p>
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-clash font-semibold text-4xl sm:text-5xl leading-none tracking-tight text-black">
-                    ₹20,000
+                    {price(20000)}
                   </span>
                   <span className="font-clash font-normal text-sm text-neutral-500">/ month</span>
                 </div>
@@ -239,7 +241,7 @@ export default function PricingSection() {
 
               {/* Right: 2-col Feature grid spans 2 cols */}
               <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
-                {projectFeatures.map((feat, i) => (
+                {projectFeatures(price(55000)).map((feat, i) => (
                   <div key={i} className="flex items-start gap-2">
                     <CheckIcon />
                     <span className="font-sans text-xs sm:text-sm text-neutral-400 leading-snug">{feat}</span>
@@ -250,6 +252,8 @@ export default function PricingSection() {
           </div>
 
         </div>
+
+        <CurrencyNote className="mt-6 text-center font-sans text-xs text-neutral-500" />
 
         {/* Bottom note */}
         <p className="mt-6 text-center font-sans text-xs text-neutral-500">

@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import heroImg from '../assets/HeroImg.webp'
-import AvatarImg from '../assets/AvatarImg.webp'
+import AvatarImg from '../assets/AvatarImg-120.webp'
 import { TransitionLink } from './PageTransitionContext'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -48,8 +48,9 @@ export default function HeroSection({ ready = false }) {
     () => {
       // Set initial hidden state immediately to prevent any visual flash/glitch
       gsap.set('.hero-image-bg', { y: 70, opacity: 0, scale: 0.95 })
-      gsap.set('.hero-line-1', { y: 80, opacity: 0 })
-      gsap.set('.hero-line-2', { y: 90, opacity: 0 })
+      // The headline stays visible (the intro covers it), so it is there the moment the intro lifts.
+      gsap.set('.hero-line-1', { y: 80 })
+      gsap.set('.hero-line-2', { y: 90 })
       gsap.set('.hero-services-item', { y: '100%', opacity: 0 })
       gsap.set('.hero-left-para', { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)', opacity: 0 })
       gsap.set('.hero-social-icon', { y: -30, opacity: 0 })
@@ -73,18 +74,16 @@ export default function HeroSection({ ready = false }) {
         '.hero-line-1',
         {
           y: 0,
-          opacity: 1,
           duration: 1.1,
         },
-        '-=0.7'
+        0
       ).to(
         '.hero-line-2',
         {
           y: 0,
-          opacity: 1,
           duration: 1.1,
         },
-        '-=0.8'
+        0.15
       )
 
       // Step 3: Center Horizontal Services Bar text appears from bottom (clipped)

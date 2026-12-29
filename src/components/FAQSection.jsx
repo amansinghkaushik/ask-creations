@@ -7,11 +7,11 @@ import { TransitionLink } from './PageTransitionContext'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function FAQSection() {
+export default function FAQSection({ items }) {
   const [openIndex, setOpenIndex] = useState(0)
   const sectionRef = useRef(null)
 
-  const faqs = [
+  const faqs = items ?? [
     {
       question: 'How does the pricing work?',
       answer:

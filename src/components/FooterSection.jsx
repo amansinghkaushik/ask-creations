@@ -83,10 +83,10 @@ export default function FooterSection() {
           {/* Right Column: Newsletter Form */}
           <div className="lg:col-span-4 flex flex-col items-start w-full pt-1 lg:pt-0">
             <h3 className="font-clash font-bold text-xl text-white mb-2">
-              Open to work
+              Open for projects
             </h3>
             <p className="text-neutral-400 font-clash text-sm leading-relaxed mb-6">
-              Available for full-time UI/UX roles and freelance projects. Based in Delhi NCR, working remotely worldwide.
+              Available for freelance app, web and brand design. Based in Delhi NCR, working with clients worldwide.
             </p>
 
             <div className="w-full flex flex-wrap items-center gap-3">

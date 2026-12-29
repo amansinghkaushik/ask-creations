@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import CreativeImg from '../assets/CreativeImg.webp'
+import CreativeImgSmall from '../assets/CreativeImg-800.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -64,6 +65,8 @@ export default function CreativitySection() {
         <div className="creativity-img w-[300px] sm:w-[420px] md:w-[500px] lg:w-[740px] h-[300px] sm:h-[420px] md:h-[500px] lg:h-[560px] overflow-hidden shrink-0 shadow-2xl relative transition-shadow duration-300">
           <img
             src={CreativeImg}
+            srcSet={`${CreativeImgSmall} 800w, ${CreativeImg} 1200w`}
+            sizes="(min-width: 1024px) 740px, (min-width: 768px) 500px, (min-width: 640px) 420px, 300px"
             alt="Creativity Meets Strategy"
             className="w-full h-full object-cover object-top brightness-95 contrast-125"
           />

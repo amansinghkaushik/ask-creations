@@ -17,10 +17,12 @@ import FooterSection from './components/FooterSection'
 import ContactPage from './pages/ContactPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ServicesPage from './pages/ServicesPage'
+import ServiceDetailPage from './pages/ServiceDetailPage'
 import CaseStudyPage from './pages/CaseStudyPage'
 import PrivacyPage from './pages/PrivacyPage'
 import Preloader from './components/Preloader'
 import { PageTransitionProvider } from './components/PageTransitionContext'
+import { CurrencyProvider } from './components/CurrencyContext'
 import PageMeta from './components/PageMeta'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -80,6 +82,7 @@ export default function App() {
   const [preloaderFinished, setPreloaderFinished] = useState(() => shouldSkipIntro(pathname))
 
   return (
+    <CurrencyProvider>
     <PageTransitionProvider>
       <PageMeta />
       <Routes>
@@ -100,11 +103,13 @@ export default function App() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<CaseStudyPage />} />
         <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/:slug" element={<ServiceDetailPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </PageTransitionProvider>
+    </CurrencyProvider>
   )
 }
 

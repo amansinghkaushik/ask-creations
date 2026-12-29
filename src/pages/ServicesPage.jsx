@@ -29,13 +29,13 @@ import PhotographyImgSmall from '../assets/services/Photography-800.webp'
 
 // All 10 services. `small` is an 800px version for phones; `width` is the full image's pixel width. matching ServicesSection
 const services = [
-  { id: 1, name: 'Branding', tagline: 'Where brands find their voice', img: BrandingImg, small: BrandingImgSmall, width: 1254 },
-  { id: 2, name: 'App Design', tagline: 'Intuitive & human-centered mobile experiences', img: pawwfyImg, small: pawwfyImgSmall, width: 1024 },
+  { id: 1, name: 'Branding', to: '/services/branding', tagline: 'Where brands find their voice', img: BrandingImg, small: BrandingImgSmall, width: 1254 },
+  { id: 2, name: 'App Design', to: '/services/app-design', tagline: 'Intuitive & human-centered mobile experiences', img: pawwfyImg, small: pawwfyImgSmall, width: 1024 },
   { id: 3, name: 'Presentation', tagline: 'High-stakes pitch decks that win deals', img: PresentationImg, small: PresentationImgSmall, width: 1920 },
   { id: 4, name: 'Social Media', tagline: 'Engaging content & visual campaign strategy', img: SocialMediaImg, small: SocialMediaImgSmall, width: 1080 },
   { id: 5, name: 'Corporate', tagline: 'Enterprise-level brand identity systems', img: CorporateImg, small: CorporateImgSmall, width: 1600 },
   { id: 6, name: 'Packaging', tagline: 'Tactile product packaging that stands out on shelves', img: PackagingImg, small: PackagingImgSmall, width: 1080 },
-  { id: 7, name: 'Web Design', tagline: 'High-converting interactive web experiences', img: taginMockup, small: taginMockupSmall, width: 1280 },
+  { id: 7, name: 'Web Design', to: '/services/web-design', tagline: 'High-converting interactive web experiences', img: taginMockup, small: taginMockupSmall, width: 1280 },
   { id: 8, name: 'Digital Marketing', tagline: 'Data-driven growth & performance creative', img: DigitalMarketingImg, small: DigitalMarketingImgSmall, width: 1080 },
   { id: 9, name: 'E-Commerce', tagline: 'Seamless online store purchasing flows', img: EcommerceImg, small: EcommerceImgSmall, width: 1080 },
   { id: 10, name: 'Photography', tagline: 'Cinematic product & editorial portraiture', img: PhotographyImg, small: PhotographyImgSmall, width: 1080 },
@@ -73,7 +73,7 @@ export default function ServicesPage() {
           {services.map((service, i) => (
             <TransitionLink
               key={service.id}
-              to="/contact"
+              to={service.to ?? '/contact'}
               className="svc-card group flex flex-col w-full text-black cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.02]"
             >
               {/* Image */}

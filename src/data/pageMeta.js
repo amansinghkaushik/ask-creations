@@ -19,6 +19,18 @@ export const pageMeta = {
     title: 'UI/UX, Web & Brand Design Services | Ask Creations',
     description: 'Branding, app design, web design and more. Monthly design retainers and fixed-scope projects from Ask Creations.',
   },
+  '/services/app-design': {
+    title: 'Freelance Mobile App Designer | Ask Creations',
+    description: 'iOS and Android app design for founders and product teams: user flows, UI, design systems and prototypes. Working with clients worldwide.',
+  },
+  '/services/web-design': {
+    title: 'Freelance Web Designer for Startups | Ask Creations',
+    description: 'Website and landing page design for startups and growing companies, on phone and desktop. Typical projects take 3 to 6 weeks.',
+  },
+  '/services/branding': {
+    title: 'Freelance Brand Identity Designer | Ask Creations',
+    description: 'Logo, colour, type and brand guidelines for new companies and products. Work directly with a freelance designer, worldwide.',
+  },
   '/contact': {
     title: 'Contact Ask Creations | Start a Design Project',
     description: 'Tell Aman Kaushik about your design project. Based in Delhi NCR, working remotely worldwide. Replies within one working day.',

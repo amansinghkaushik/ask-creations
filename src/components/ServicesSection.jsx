@@ -27,12 +27,14 @@ export default function ServicesSection() {
     {
       id: 1,
       name: 'Branding',
+      to: '/services/branding',
       tagline: 'Where brands find their voice',
       img: BrandingImg,
     },
     {
       id: 2,
       name: 'App Design',
+      to: '/services/app-design',
       tagline: 'Intuitive & human-centered mobile experiences',
       img: pawwfyImg,
     },
@@ -63,6 +65,7 @@ export default function ServicesSection() {
     {
       id: 7,
       name: 'Web Design',
+      to: '/services/web-design',
       tagline: 'High-converting interactive web experiences',
       img: taginMockup,
     },
@@ -213,7 +216,7 @@ export default function ServicesSection() {
             </h3>
             {/* Work with us CTA — matching FAQSection Get in touch style */}
             <TransitionLink
-              to="/services"
+              to={activeService.to ?? '/services'}
               className="text-[#FF3D3D] font-clash font-semibold text-xs sm:text-sm tracking-wide inline-flex items-center gap-1 hover:text-white transition-colors group mt-1 sm:mt-2"
             >
               <div className="self-start flex items-center justify-center shrink-0">
@@ -232,7 +235,7 @@ export default function ServicesSection() {
                 />
               </div>
               <div className="flex items-center">
-                <span className="underline underline-offset-4">Explore my services</span>
+                <span className="underline underline-offset-4">{activeService.to ? `Explore ${activeService.name.toLowerCase()}` : 'Explore my services'}</span>
               </div>
             </TransitionLink>
           </div>
@@ -259,7 +262,7 @@ export default function ServicesSection() {
                         : 'text-neutral-700 font-medium hover:text-neutral-400'
                     }`}
                   >
-                    {service.name}
+                    {service.to ? <TransitionLink to={service.to}>{service.name}</TransitionLink> : service.name}
                   </h2>
                 </div>
               </div>

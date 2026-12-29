@@ -3,6 +3,7 @@ import MenuButton from './MenuButton'
 import TextCycler from './TextCycler'
 import { useLocation } from 'react-router-dom'
 import { TransitionLink } from './PageTransitionContext'
+import { CurrencySwitcher } from './CurrencyContext'
 import logoSvg from '../assets/ask creations logo full.svg'
 
 function Navbar() {
@@ -11,7 +12,9 @@ function Navbar() {
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false)
   const location = useLocation()
   const isSubPage = location.pathname !== '/'
-  const alwaysBlack = ['/projects', '/services', '/privacy'].includes(location.pathname)
+  const isServices = location.pathname.startsWith('/services')
+  const alwaysBlack = isServices || ['/projects', '/privacy'].includes(location.pathname)
+  const showsPrices = isServices || !isSubPage
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -89,7 +92,7 @@ function Navbar() {
         </div>
 
         {/* Element 3 - Menu Button or Navigation */}
-        <div className="flex-1 flex justify-end items-center gap-7 md:overflow-hidden">
+        <div className="flex-1 flex justify-end items-center gap-4 sm:gap-7 md:overflow-hidden">
           <div
             className={`
               fixed top-0 left-0 w-screen h-[100dvh] bg-black flex-col items-center justify-center gap-10 -z-10
@@ -135,6 +138,13 @@ function Navbar() {
             >
               Contact
             </TransitionLink>
+          )}
+
+          {/* Hidden while the menu is open, where there is no room for it */}
+          {showsPrices && (
+            <div className={isOpen ? 'hidden xl:block' : ''}>
+              <CurrencySwitcher />
+            </div>
           )}
 
           <div className="transition-all duration-400 ease-in-out z-50 shrink-0">

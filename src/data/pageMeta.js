@@ -23,6 +23,10 @@ export const pageMeta = {
     title: 'Contact Ask Creations | Start a Design Project',
     description: 'Tell Aman Kaushik about your design project. Based in Delhi NCR, working remotely worldwide. Replies within one working day.',
   },
+  '/privacy': {
+    title: 'Privacy Policy | Ask Creations',
+    description: 'What data this site collects, why, which services handle it, and how to have it deleted.',
+  },
   '/projects/metric': {
     title: 'Metric: Calorie Tracker App Design | Ask Creations',
     description: 'Case study: a weight and calorie tracking app, designed in Figma and built in React Native.',

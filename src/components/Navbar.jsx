@@ -11,7 +11,7 @@ function Navbar() {
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false)
   const location = useLocation()
   const isSubPage = location.pathname !== '/'
-  const alwaysBlack = location.pathname === '/projects' || location.pathname === '/services'
+  const alwaysBlack = ['/projects', '/services', '/privacy'].includes(location.pathname)
 
   useEffect(() => {
     const updateDateTime = () => {

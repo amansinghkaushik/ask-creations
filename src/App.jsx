@@ -18,6 +18,7 @@ import ContactPage from './pages/ContactPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ServicesPage from './pages/ServicesPage'
 import CaseStudyPage from './pages/CaseStudyPage'
+import PrivacyPage from './pages/PrivacyPage'
 import Preloader from './components/Preloader'
 import { PageTransitionProvider } from './components/PageTransitionContext'
 import PageMeta from './components/PageMeta'
@@ -100,6 +101,7 @@ export default function App() {
         <Route path="/projects/:slug" element={<CaseStudyPage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </PageTransitionProvider>

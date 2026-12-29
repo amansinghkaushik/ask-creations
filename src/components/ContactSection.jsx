@@ -1,3 +1,4 @@
+import { TransitionLink } from './PageTransitionContext'
 import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -304,6 +305,10 @@ export default function ContactSection() {
                   )}
                 </button>
 
+                <p className="font-sans text-xs text-white/60 text-center">
+                  I use your details only to reply.{' '}
+                  <TransitionLink to="/privacy" className="underline underline-offset-4 hover:text-white">Privacy policy</TransitionLink>
+                </p>
               </form>
             )}
           </div>

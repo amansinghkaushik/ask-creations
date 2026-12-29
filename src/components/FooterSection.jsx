@@ -77,6 +77,7 @@ export default function FooterSection() {
             <TransitionLink to="/projects" className="hover:text-[#FF3D3D] transition-colors">Projects</TransitionLink>
             <TransitionLink to="/services" className="hover:text-[#FF3D3D] transition-colors">Services</TransitionLink>
             <TransitionLink to="/contact" className="hover:text-[#FF3D3D] transition-colors">Contact</TransitionLink>
+            <TransitionLink to="/privacy" className="hover:text-[#FF3D3D] transition-colors">Privacy</TransitionLink>
           </div>
 
           {/* Right Column: Newsletter Form */}

@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import askVideo from '../assets/askVideo.mp4'
+import LazyVideo from './LazyVideo'
+import askVideo from '../assets/askVideo-web.mp4'
 import logoSvg from '../assets/ask creations logo full.svg'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -87,13 +88,9 @@ export default function BrandStorySection() {
       ref={sectionRef}
       className="relative w-full h-screen min-h-[650px] overflow-hidden select-none bg-black flex items-center justify-center"
     >
-      {/* Background Video (askVideo.mp4) */}
-      <video
+      {/* Background Video */}
+      <LazyVideo
         src={askVideo}
-        autoPlay
-        loop
-        muted
-        playsInline
         className="brand-video w-full h-full object-cover object-center pointer-events-none"
       />
 

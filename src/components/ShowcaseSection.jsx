@@ -4,7 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import ShowcaseImg1 from '../assets/ShowcaseImg1.webp'
 import ShowcaseImg3 from '../assets/ShowcaseImg3.webp'
-import logomotionVideo from '../assets/logomotion-720p.mp4'
+import LazyVideo from './LazyVideo'
+import logomotionVideo from '../assets/logomotion-web.mp4'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -135,12 +136,8 @@ export default function ShowcaseSection() {
               className="showcase-card group relative overflow-hidden bg-neutral-900 aspect-[3/4.2] sm:h-[500px] md:h-[580px] lg:h-[640px] w-full shadow-2xl transition-transform duration-500 hover:-translate-y-2 rounded-lg"
             >
               {project.video ? (
-                <video
+                <LazyVideo
                   src={project.video}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               ) : (

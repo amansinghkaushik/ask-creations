@@ -38,6 +38,24 @@
   font-display: swap;
 }
 
+/* Stand-in shown until Clash Display loads, sized to match it so headlines do not re-wrap. */
+@font-face {
+  font-family: 'Clash Fallback';
+  src: local('Arial'), local('Roboto');
+  font-weight: 200 500;
+  size-adjust: 107%;
+  ascent-override: 83%;
+  descent-override: 23%;
+}
+@font-face {
+  font-family: 'Clash Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold');
+  font-weight: 600 700;
+  size-adjust: 102%;
+  ascent-override: 87%;
+  descent-override: 24.5%;
+}
+
 @layer base {
   * {
     margin: 0;
@@ -54,7 +72,7 @@
 }
 
 .font-clash {
-  font-family: 'Clash Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Clash Display', 'Clash Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-sans {

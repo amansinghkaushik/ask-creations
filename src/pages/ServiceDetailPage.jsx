@@ -52,7 +52,7 @@ export default function ServiceDetailPage() {
             {page.heading}
           </h1>
           <p className="font-sans text-base sm:text-lg text-neutral-700 leading-relaxed max-w-2xl mt-6">{page.intro}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 mt-8">
             <TransitionLink to="/contact" className="bg-black text-white font-clash font-semibold text-sm px-7 py-4 hover:bg-[#FF3D3D] transition-colors">
               Discuss your project
             </TransitionLink>

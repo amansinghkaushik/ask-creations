@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function ContactSection() {
   const sectionRef = useRef(null)
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' })
+  const [formState, setFormState] = useState({ name: '', email: '', message: '', website: '' })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -22,7 +22,7 @@ export default function ContactSection() {
     setLoading(true)
     setErrorMessage('')
 
-    const { name, email, message } = formState
+    const { name, email, message, website } = formState
 
     try {
       const response = await fetch('/api/send', {
@@ -30,7 +30,7 @@ export default function ContactSection() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website }),
       })
 
       const data = await response.json()
@@ -122,7 +122,7 @@ export default function ContactSection() {
 
           {/* Headline */}
           <h1 className="font-clash font-medium text-[64px] sm:text-[80px] md:text-[96px] lg:text-[108px] leading-[0.9] tracking-tight text-white -mt-4">
-            GET IN<br />TOUCH
+            GET IN{' '}<br />TOUCH
           </h1>
 
           {/* Divider */}
@@ -182,27 +182,27 @@ export default function ContactSection() {
 
             {/* Form Header */}
             <div className="flex flex-col gap-1">
-              <h3 className="font-clash font-semibold text-xl sm:text-2xl text-white tracking-tight">
+              <h2 className="font-clash font-semibold text-xl sm:text-2xl text-white tracking-tight">
                 Send Message
-              </h3>
-              <p className="font-sans text-sm text-white/40">
-                I'll get back to you within 24 hours.
+              </h2>
+              <p className="font-sans text-sm text-white/60">
+                I'll get back to you within one working day.
               </p>
             </div>
 
             {submitted ? (
-              <div className="flex flex-col items-center justify-center py-14 gap-4">
+              <div role="status" className="flex flex-col items-center justify-center py-14 gap-4">
                 <div className="w-14 h-14 rounded-full bg-[#FF3D3D]/10 flex items-center justify-center mb-2">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#FF3D3D" strokeWidth="2" className="w-7 h-7">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
                 </div>
                 <p className="font-clash font-semibold text-white text-xl text-center">Message sent!</p>
-                <p className="font-sans text-white/40 text-sm text-center max-w-xs">
+                <p className="font-sans text-white/60 text-sm text-center max-w-xs">
                   Thanks for reaching out. I'll be in touch soon.
                 </p>
                 <button
-                  onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', message: '' }) }}
+                  onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', message: '', website: '' }) }}
                   className="mt-4 font-clash font-semibold text-sm text-[#FF3D3D] border border-[#FF3D3D]/30 px-6 py-2.5 hover:bg-[#FF3D3D] hover:text-white transition-all duration-300 cursor-pointer"
                 >
                   Send another
@@ -212,59 +212,81 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
                 {errorMessage && (
-                  <div className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans rounded">
+                  <div role="alert" className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans rounded">
                     {errorMessage}
                   </div>
                 )}
 
                 {/* Name */}
                 <div className="flex flex-col gap-2">
-                  <label className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/40">
+                  <label htmlFor="contact-name" className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/60">
                     Name
                   </label>
                   <input
                     type="text"
+                    id="contact-name"
                     name="name"
+                    autoComplete="name"
+                    maxLength={100}
                     value={formState.name}
                     onChange={handleChange}
                     placeholder="Your Name"
                     required
                     disabled={loading}
-                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
+                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
                   />
                 </div>
 
                 {/* Email */}
                 <div className="flex flex-col gap-2">
-                  <label className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/40">
+                  <label htmlFor="contact-email" className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/60">
                     Email
                   </label>
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
+                    autoComplete="email"
+                    maxLength={200}
                     value={formState.email}
                     onChange={handleChange}
                     placeholder="name@email.com"
                     required
                     disabled={loading}
-                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
+                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
                   />
                 </div>
 
                 {/* Message */}
                 <div className="flex flex-col gap-2">
-                  <label className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/40">
+                  <label htmlFor="contact-message" className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/60">
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
+                    maxLength={5000}
                     value={formState.message}
                     onChange={handleChange}
                     placeholder="Type your message..."
                     rows={5}
                     required
                     disabled={loading}
-                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full resize-none disabled:opacity-50"
+                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full resize-none disabled:opacity-50"
+                  />
+                </div>
+
+                {/* Spam trap: people never see this field, bots fill it in */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this empty</label>
+                  <input
+                    type="text"
+                    id="contact-website"
+                    name="website"
+                    value={formState.website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
                   />
                 </div>
 

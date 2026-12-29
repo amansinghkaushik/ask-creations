@@ -18,7 +18,10 @@ export default function LazyVideo({ src, className }) {
     return () => observer.disconnect()
   }, [])
 
+  // With reduced motion, the video stays on its first frame.
+  const autoPlay = import.meta.env.SSR || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   return (
-    <video ref={ref} src={isNear ? src : undefined} autoPlay loop muted playsInline className={className} />
+    <video ref={ref} src={isNear ? src : undefined} autoPlay={autoPlay} loop muted playsInline className={className} />
   )
 }

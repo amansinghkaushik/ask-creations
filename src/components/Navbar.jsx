@@ -97,8 +97,8 @@ function Navbar() {
               font-clash font-semibold
               transition-all duration-[500ms] md:duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]
               ${isOpen 
-                ? 'flex opacity-100 translate-y-0 md:translate-y-0 md:translate-x-0' 
-                : 'flex opacity-0 -translate-y-full pointer-events-none md:pointer-events-auto md:translate-y-0 md:translate-x-[120%]'}
+                ? 'flex visible opacity-100 translate-y-0 md:translate-y-0 md:translate-x-0' 
+                : 'flex invisible opacity-0 -translate-y-full pointer-events-none md:pointer-events-auto md:translate-y-0 md:translate-x-[120%]'}
             `}
           >
             <TransitionLink

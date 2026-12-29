@@ -49,6 +49,8 @@ export default function ShowcaseSection() {
         const numEl = el.querySelector('.showcase-stat-num')
         const targetVal = stats[index].target
         const obj = { val: 0 }
+        // The HTML holds the real number; the count-up starts from zero on screen.
+        if (numEl) numEl.textContent = `0${stats[index].suffix}`
 
         gsap.fromTo(
           el,
@@ -119,7 +121,7 @@ export default function ShowcaseSection() {
           {stats.map((stat, i) => (
             <div key={i} className="showcase-stat-item flex flex-col items-center p-2">
               <span className="showcase-stat-num font-clash font-semibold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black tracking-tight leading-none">
-                0{stat.suffix}
+                {`${stat.target}${stat.suffix}`}
               </span>
               <span className="font-clash font-semibold text-xs sm:text-sm text-neutral-600 uppercase tracking-tight mt-3">
                 {stat.label}

@@ -83,7 +83,7 @@ export default function Preloader({ onStartWipe, onComplete }) {
     )
 
     // --- Hold ---
-    tl.to({}, { duration: 1.0 })
+    tl.to({}, { duration: 0.25 })
 
     // --- Phase 4: Byline falls down ---
     tl.to(byline, { y: 40, opacity: 0, duration: 0.4, ease: 'power2.in' })
@@ -114,6 +114,9 @@ export default function Preloader({ onStartWipe, onComplete }) {
         if (onStartWipeRef.current) onStartWipeRef.current()
       },
     }, '+=0.05')
+
+    // Play the whole intro at 1.5x so visitors reach the page sooner.
+    tl.timeScale(1.5)
 
     return () => {
       tl.kill()

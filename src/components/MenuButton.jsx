@@ -9,7 +9,7 @@ function MenuButton({ variant = 'closed', onClick }) {
       type="button"
       className="flex h-11 cursor-pointer items-center justify-end border-0 bg-transparent p-0"
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
-      aria-pressed={isOpen}
+      aria-expanded={isOpen}
       onClick={onClick}
     >
       <div className="flex h-[19px] w-[19px] flex-col gap-[2px]" aria-hidden="true">

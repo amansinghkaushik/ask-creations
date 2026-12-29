@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import Navbar from '../components/Navbar'
+import { TransitionLink } from '../components/PageTransitionContext'
 import PricingSection from '../components/PricingSection'
 import FAQSection from '../components/FAQSection'
 import FooterSection from '../components/FooterSection'
@@ -70,9 +71,9 @@ export default function ServicesPage() {
         {/* 2-col card grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
           {services.map((service, i) => (
-            <a
+            <TransitionLink
               key={service.id}
-              href="/contact"
+              to="/contact"
               className="svc-card group flex flex-col w-full text-black cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.02]"
             >
               {/* Image */}
@@ -92,16 +93,16 @@ export default function ServicesPage() {
               {/* Title row */}
               <div className="flex items-center justify-between pt-3.5 pb-2 border-b border-transparent group-hover:border-black/20 transition-colors">
                 <div>
-                  <h3 className="font-sans font-semibold text-xl sm:text-2xl md:text-3xl text-black tracking-tight">
+                  <h2 className="font-sans font-semibold text-xl sm:text-2xl md:text-3xl text-black tracking-tight">
                     {service.name}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-neutral-400 mt-0.5">{service.tagline}</p>
+                  </h2>
+                  <p className="font-sans text-xs sm:text-sm text-neutral-500 mt-0.5">{service.tagline}</p>
                 </div>
                 <span className="font-clash text-xl sm:text-2xl text-black shrink-0 ml-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                   ↗
                 </span>
               </div>
-            </a>
+            </TransitionLink>
           ))}
         </div>
       </section>

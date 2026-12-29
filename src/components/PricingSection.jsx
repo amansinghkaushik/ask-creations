@@ -178,12 +178,12 @@ export default function PricingSection() {
 
               {/* Price */}
               <div className="py-4 my-2 border-b border-neutral-200/80">
-                <p className="font-sans text-[11px] text-neutral-400 mb-1 uppercase tracking-widest">Starting from</p>
+                <p className="font-sans text-[11px] text-neutral-500 mb-1 uppercase tracking-widest">Starting from</p>
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-clash font-semibold text-4xl sm:text-5xl leading-none tracking-tight text-black">
                     ₹20,000
                   </span>
-                  <span className="font-clash font-normal text-sm text-neutral-400">/ month</span>
+                  <span className="font-clash font-normal text-sm text-neutral-500">/ month</span>
                 </div>
               </div>
 
@@ -252,7 +252,7 @@ export default function PricingSection() {
         </div>
 
         {/* Bottom note */}
-        <p className="mt-6 text-center font-sans text-xs text-neutral-400">
+        <p className="mt-6 text-center font-sans text-xs text-neutral-500">
           Need something fully custom?{' '}
           <TransitionLink to="/contact" className="text-[#FF3D3D] hover:underline transition-colors">
             Let's talk →

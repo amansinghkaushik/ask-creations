@@ -205,7 +205,7 @@ export default function ServicesSection() {
 
           {/* Service Details below image */}
           <div className="flex flex-col items-start gap-1 sm:gap-2 pt-1">
-            <span className="text-neutral-500 font-clash font-medium text-[10px] sm:text-xs uppercase tracking-wider">
+            <span className="text-neutral-400 font-clash font-medium text-[10px] sm:text-xs uppercase tracking-wider">
               {activeService.name}
             </span>
             <h3 className="text-white font-clash font-semibold text-sm sm:text-base md:text-xl leading-snug">

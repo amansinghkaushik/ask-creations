@@ -8,6 +8,9 @@ import { TransitionLink } from './PageTransitionContext'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const CALL_URL =
+  "https://wa.me/919651969409?text=Hi%20Aman%2C%20I%27d%20like%20to%20schedule%20a%2015-minute%20call%20about%20a%20project."
+
 export default function HeroSection({ ready = false }) {
   const containerRef = useRef(null)
 
@@ -250,7 +253,7 @@ export default function HeroSection({ ready = false }) {
           <div className="hero-cta-block flex lg:hidden items-center justify-end gap-2 pointer-events-auto mb-2">
             {/* Avatar & Text */}
             <div className="flex flex-col items-end gap-1.5">
-              <div className="flex items-center gap-2">
+              <a href={CALL_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                 <span className="text-white text-[10px] sm:text-xs font-normal max-w-[140px] sm:max-w-[200px] text-right leading-tight">
                   Schedule A <strong className="font-semibold text-white">15-Minute Call</strong> With Me To Discuss Your Project
                 </span>
@@ -265,7 +268,7 @@ export default function HeroSection({ ready = false }) {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </a>
               {/* CTA Button */}
               <TransitionLink to="/contact" className="bg-black text-white font-clash font-semibold text-xs sm:text-sm px-5 py-3 sm:px-8 sm:py-4 tracking-wider uppercase hover:bg-white hover:text-black transition-colors border border-white/10 whitespace-nowrap shrink-0">
                 GET IN TOUCH
@@ -283,7 +286,7 @@ export default function HeroSection({ ready = false }) {
             {/* CTA Block & Avatar — desktop only */}
             <div className="hero-cta-block hidden lg:flex flex-col items-end justify-end gap-2.5 pointer-events-auto pt-1 shrink-0">
               {/* Avatar & Text Div */}
-              <div className="flex items-center gap-3">
+              <a href={CALL_URL} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                 <span className="text-white text-base font-normal max-w-[250px] text-right leading-tight">
                   Schedule A <strong className="font-semibold text-white">15-Minute Call</strong> With Me To Discuss Your Project
                 </span>
@@ -298,7 +301,7 @@ export default function HeroSection({ ready = false }) {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </a>
 
               {/* CTA Button */}
               <TransitionLink to="/contact" className="bg-black text-white font-clash font-semibold text-base px-8 py-4 tracking-wider uppercase hover:bg-white hover:text-black transition-colors border border-white/10 whitespace-nowrap shrink-0">

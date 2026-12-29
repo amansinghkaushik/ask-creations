@@ -21,7 +21,7 @@ export const pageMeta = {
   },
   '/contact': {
     title: 'Contact Ask Creations | Start a Design Project',
-    description: 'Tell Aman Kaushik about your design project. Based in Delhi NCR, working remotely worldwide. Replies within 24 hours.',
+    description: 'Tell Aman Kaushik about your design project. Based in Delhi NCR, working remotely worldwide. Replies within one working day.',
   },
   '/projects/metric': {
     title: 'Metric: Calorie Tracker App Design | Ask Creations',

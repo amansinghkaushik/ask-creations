@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar'
 import FAQSection from '../components/FAQSection'
 import FooterSection from '../components/FooterSection'
 import ProjectLink from '../components/ProjectLink'
-import { projects } from '../data/projects'
+import { cardImage, projects } from '../data/projects'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
 
         {/* 2-col card grid with responsive gap */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <ProjectLink
               key={project.slug}
               project={project}
@@ -46,7 +46,8 @@ export default function ProjectsPage() {
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100 shadow-sm">
                 {project.img && (
                   <img
-                    src={project.img}
+                    {...cardImage(project)}
+                    loading={i < 2 ? 'eager' : 'lazy'}
                     alt={project.alt}
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -55,9 +56,9 @@ export default function ProjectsPage() {
 
               {/* Title row */}
               <div className="flex items-center justify-between pt-3.5 pb-2 border-b border-transparent group-hover:border-black/20 transition-colors">
-                <h3 className="font-sans font-semibold text-xl sm:text-2xl md:text-3xl text-black tracking-tight">
+                <h2 className="font-sans font-semibold text-xl sm:text-2xl md:text-3xl text-black tracking-tight">
                   {project.title}
-                </h3>
+                </h2>
                 <span className="font-clash text-xl sm:text-2xl text-black transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                   ↗
                 </span>

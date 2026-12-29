@@ -210,7 +210,7 @@ export default function ProcessSection() {
 
         {/* Middle Tag Row */}
         <div className="process-ref-line origin-left flex items-center justify-between border-b border-neutral-300/80 pb-4 my-2">
-          <span className="font-sans font-medium text-xs text-neutral-500 uppercase tracking-widest">
+          <span className="font-sans font-medium text-xs text-neutral-600 uppercase tracking-widest">
             /WORK
           </span>
         </div>
@@ -223,7 +223,7 @@ export default function ProcessSection() {
               className="process-ref-col border-l border-neutral-300/90 pl-6 lg:pl-8 flex flex-col justify-between items-start gap-8 min-h-[260px] group hover:border-[#FF3D3D] transition-colors duration-300"
             >
               {/* Top: 3-Digit Step Number */}
-              <span className="font-sans font-medium text-xs text-neutral-400 tracking-widest">
+              <span className="font-sans font-medium text-xs text-neutral-600 tracking-widest">
                 {step.number}
               </span>
 
@@ -237,7 +237,7 @@ export default function ProcessSection() {
                 <h3 className="font-clash font-medium text-2xl md:text-[25px] text-black tracking-tight leading-snug group-hover:text-[#FF3D3D] transition-colors duration-300">
                   {step.title}
                 </h3>
-                <p className="font-sans font-normal text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-[260px]">
+                <p className="font-sans font-normal text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-[260px]">
                   {step.description}
                 </p>
               </div>

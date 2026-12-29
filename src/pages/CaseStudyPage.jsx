@@ -228,7 +228,7 @@ function CaseStudy({ project }) {
                 <dl className="mt-7 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-x-6 gap-y-4">
                   {project.meta.map((item) => (
                     <div key={item.label}>
-                      <dt className="font-sans text-[11px] text-neutral-500 tracking-wide">
+                      <dt className="font-sans text-[11px] text-neutral-400 tracking-wide">
                         {item.label}
                       </dt>
                       <dd className="mt-0.5 font-sans text-xs sm:text-[13px] text-neutral-100 font-medium">
@@ -270,7 +270,7 @@ function CaseStudy({ project }) {
           <div className="min-w-0 w-full lg:py-8">
             <div ref={slidesContainerRef} className="max-w-[1100px] mx-auto">
               {slides.length > 0 ? (
-                slides.map((src, i) => (
+                slides.map(({ src, srcSet }, i) => (
                   <Fragment key={src}>
                     <div
                       ref={(el) => {
@@ -279,6 +279,8 @@ function CaseStudy({ project }) {
                     >
                       <img
                         src={src}
+                        srcSet={srcSet}
+                        sizes="(min-width: 1640px) 1100px, (min-width: 1024px) calc(100vw - 470px), 100vw"
                         alt={`${project.title} case study, slide ${i + 1} of ${slides.length}`}
                         loading={i < 2 ? 'eager' : 'lazy'}
                         decoding="async"
@@ -329,7 +331,7 @@ function CaseStudy({ project }) {
               >
                 <div className="relative">
                   <ol className="flex flex-col items-end gap-2">
-                    {slides.map((src, i) => {
+                    {slides.map(({ src, thumb }, i) => {
                       const isActive = i === activeIndex
                       return (
                         <li key={src} className="flex items-center justify-end w-full">
@@ -346,7 +348,7 @@ function CaseStudy({ project }) {
                             }`}
                           >
                             <img
-                              src={src}
+                              src={thumb}
                               alt=""
                               loading="lazy"
                               decoding="async"

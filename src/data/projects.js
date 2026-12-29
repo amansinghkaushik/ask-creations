@@ -1,6 +1,9 @@
 import sundarbanImg from '../assets/sundarban.webp'
 import pawwfyImg from '../assets/pawwfy.webp'
 import mworldImg from '../assets/mworld.webp'
+import pawwfySmall from '../assets/services/pawwfy-800.webp'
+import mworldSmall from '../assets/cards/mworld-800.webp'
+import sundarbanSmall from '../assets/cards/sundarban-800.webp'
 import metricMotion from '../assets/metric/metric-motion.mp4'
 import metricPoster from '../assets/metric/metric-motion-poster.jpg'
 
@@ -10,11 +13,30 @@ const slideFiles = import.meta.glob('../assets/case-studies/*/*.{png,jpg,jpeg,we
   import: 'default',
 })
 
+// Smaller copies for phones and thumbnails: case-studies-small/<slug>/<name>-800.webp and -1280.webp.
+// After adding a slide, add both sizes too; without them the full image is used.
+const smallFiles = import.meta.glob('../assets/case-studies-small/*/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
 export function getSlides(slug) {
   return Object.keys(slideFiles)
     .filter((path) => path.includes(`/case-studies/${slug}/`))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((path) => slideFiles[path])
+    .map((path) => {
+      const small = (width) =>
+        smallFiles[path.replace('/case-studies/', '/case-studies-small/').replace(/\.\w+$/, `-${width}.webp`)]
+      const src = slideFiles[path]
+      const thumb = small(800) ?? src
+      const srcSet = small(800) && small(1280) ? `${small(800)} 800w, ${small(1280)} 1280w, ${src} 2560w` : undefined
+      return { src, thumb, srcSet }
+    })
+}
+
+// Image attributes for a project card: a small file for phones, the full one for large screens.
+export function cardImage({ img, srcSet }) {
+  return { src: img, srcSet, sizes: srcSet && '(min-width: 1440px) 640px, (min-width: 640px) 48vw, 92vw' }
 }
 
 // Order here is the order on the home page and the Projects page.
@@ -22,7 +44,8 @@ export const projects = [
   {
     slug: 'metric',
     title: 'Metric',
-    img: getSlides('metric')[0],
+    img: getSlides('metric')[0].src,
+    srcSet: getSlides('metric')[0].srcSet,
     alt: 'Metric weight and calorie tracking app',
     caseStudy: true,
     description:
@@ -67,7 +90,8 @@ export const projects = [
   {
     slug: 'clubhouse',
     title: 'Clubhouse',
-    img: getSlides('clubhouse')[0],
+    img: getSlides('clubhouse')[0].src,
+    srcSet: getSlides('clubhouse')[0].srcSet,
     alt: 'Clubhouse creative collaboration app',
     caseStudy: true,
     description:
@@ -83,6 +107,7 @@ export const projects = [
     slug: 'mworld',
     title: 'M-World',
     img: mworldImg,
+    srcSet: `${mworldSmall} 800w, ${mworldImg} 1438w`,
     alt: 'M-World mockup',
     caseStudy: true,
     liveUrl: 'https://mworld.tech',
@@ -99,6 +124,7 @@ export const projects = [
     slug: 'pawffy',
     title: 'Pawffy',
     img: pawwfyImg,
+    srcSet: `${pawwfySmall} 800w, ${pawwfyImg} 1024w`,
     alt: 'Pawffy mockup',
     caseStudy: true,
     description:
@@ -110,5 +136,5 @@ export const projects = [
       { label: 'Scope', value: 'Customer & Provider App' },
     ],
   },
-  { slug: 'sundarban', title: 'Sundarban', img: sundarbanImg, alt: 'Sundarban mockup', liveUrl: 'https://sundarban-portfolio.vercel.app' },
+  { slug: 'sundarban', title: 'Sundarban', img: sundarbanImg, srcSet: `${sundarbanSmall} 800w, ${sundarbanImg} 1600w`, alt: 'Sundarban mockup', liveUrl: 'https://sundarban-portfolio.vercel.app' },
 ]

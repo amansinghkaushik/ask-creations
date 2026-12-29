@@ -117,10 +117,10 @@ export default function BrandStorySection() {
 
       {/* Bottom Left Paragraph: Ideas into campaigns, interfaces... */}
       <div className="brand-para absolute bottom-8 left-6 md:bottom-12 md:left-10 lg:left-12 z-10 max-w-xs sm:max-w-sm md:max-w-md">
-        <p className="font-sansfont-medium text-xs sm:text-sm md:text-base text-white/95 leading-snug tracking-wide">
+        <p className="font-sans font-medium text-xs sm:text-sm md:text-base text-white/95 leading-snug tracking-wide">
           Ideas into campaigns, interfaces,
           <br />
-          and motion stories that feels
+          and motion stories that feel
           <br />
           handcrafted and unforgettable
         </p>

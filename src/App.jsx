@@ -52,11 +52,31 @@ function HomePage({ heroReady, preloaderFinished, onStartWipe, onPreloaderComple
   )
 }
 
+const INTRO_KEY = 'ask-intro-played'
+
+// The intro runs once per visit, only on entry at '/', and never for people who prefer reduced motion.
+function shouldSkipIntro(pathname) {
+  if (import.meta.env.SSR || pathname !== '/') return true
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function rememberIntro() {
+  try {
+    sessionStorage.setItem(INTRO_KEY, '1')
+  } catch {
+    // Storage can be blocked; the intro then simply plays again next time.
+  }
+}
+
 export default function App() {
   const { pathname } = useLocation()
-  // Only run the preloader on initial entry at '/'; returning from other routes skips it.
-  const [heroReady, setHeroReady] = useState(() => import.meta.env.SSR || pathname !== '/')
-  const [preloaderFinished, setPreloaderFinished] = useState(() => import.meta.env.SSR || pathname !== '/')
+  const [heroReady, setHeroReady] = useState(() => shouldSkipIntro(pathname))
+  const [preloaderFinished, setPreloaderFinished] = useState(() => shouldSkipIntro(pathname))
 
   return (
     <PageTransitionProvider>
@@ -69,7 +89,10 @@ export default function App() {
               heroReady={heroReady}
               preloaderFinished={preloaderFinished}
               onStartWipe={() => setHeroReady(true)}
-              onPreloaderComplete={() => setPreloaderFinished(true)}
+              onPreloaderComplete={() => {
+                rememberIntro()
+                setPreloaderFinished(true)
+              }}
             />
           }
         />

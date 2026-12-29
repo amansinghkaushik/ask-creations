@@ -66,7 +66,7 @@ export default function MotionSection({ motion }) {
 
           {chapters.length > 0 && (
             <div className="mt-12">
-              <p className="font-clash font-semibold text-xs uppercase tracking-[0.2em] text-neutral-500">
+              <p className="font-clash font-semibold text-xs uppercase tracking-[0.2em] text-neutral-400">
                 Jump to
               </p>
               <ol className="mt-4 flex flex-wrap gap-2">
@@ -102,14 +102,14 @@ export default function MotionSection({ motion }) {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               controls={reduced}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
               aria-label={`${title}: screen recording of the working app`}
               className="block w-full rounded-[2.4rem] bg-black aspect-[1180/2556] object-cover"
             />
           </div>
-          <p className="mt-5 text-center font-sans text-xs text-neutral-500">
+          <p className="mt-5 text-center font-sans text-xs text-neutral-400">
             Recorded on device from the working build
           </p>
         </div>

@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { TransitionLink } from './PageTransitionContext'
 import ProjectLink from './ProjectLink'
-import { projects } from '../data/projects'
+import { cardImage, projects } from '../data/projects'
 import shapeImg from '../assets/Shape.png'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -112,7 +112,8 @@ export default function HighlightsSection() {
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100 shadow-md">
                 {item.img && (
                   <img
-                    src={item.img}
+                    {...cardImage(item)}
+                    loading="lazy"
                     alt={item.alt}
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />

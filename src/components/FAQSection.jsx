@@ -134,18 +134,22 @@ export default function FAQSection() {
             return (
               <div key={idx} className="faq-item py-6 transition-all duration-300">
                 <button
+                  type="button"
                   onClick={() => toggleFAQ(idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
                   className="w-full flex items-center justify-between text-left group cursor-pointer"
                 >
                   <h3 className="font-clash font-medium text-xl sm:text-2xl text-black tracking-tight group-hover:text-[#FF3D3D] transition-colors pr-4">
                     {faq.question}
                   </h3>
-                  <span className="text-[#FF3D3D] font-clash font-light text-2xl sm:text-3xl shrink-0 transition-transform duration-300">
+                  <span aria-hidden="true" className="text-[#FF3D3D] font-clash font-light text-2xl sm:text-3xl shrink-0 transition-transform duration-300">
                     {isOpen ? '✕' : '+'}
                   </span>
                 </button>
 
                 <div
+                  id={`faq-answer-${idx}`}
                   className={`grid transition-all duration-300 ease-in-out ${
                     isOpen ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'
                   }`}

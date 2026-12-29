@@ -8,32 +8,69 @@ const resend = apiKey ? new Resend(apiKey) : null
 const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
-export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Credentials', 'true')
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT')
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
-  )
+const SEND_FAILED = 'Your message could not be sent. Please email aman@askcreations.studio instead.'
+const MAX_LENGTH = { name: 100, email: 200, message: 5000 }
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end()
+// At most 5 messages per visitor every 10 minutes. Kept in memory, so it slows bots down rather than stopping them all.
+const WINDOW_MS = 10 * 60 * 1000
+const MAX_PER_WINDOW = 5
+const recent = new Map()
+
+function isRateLimited(ip) {
+  const now = Date.now()
+  for (const [key, times] of recent) {
+    if (now - times[times.length - 1] > WINDOW_MS) recent.delete(key)
   }
+  const times = (recent.get(ip) || []).filter((time) => now - time < WINDOW_MS)
+  if (times.length >= MAX_PER_WINDOW) return true
+  recent.set(ip, [...times, now])
+  return false
+}
 
+// Browsers send Origin with every form request; only this site's own pages may use the endpoint.
+function isSameSite(req) {
+  try {
+    return new URL(req.headers.origin).host === req.headers.host
+  } catch {
+    return false
+  }
+}
+
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
   try {
-    const { name, email, message } = req.body || {}
+    if (!isSameSite(req)) {
+      return res.status(403).json({ error: 'Request not allowed' })
+    }
 
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: 'Missing required fields' })
+    const { name, email, message, website } = req.body || {}
+
+    // The hidden "website" field is a spam trap: answer normally, send nothing.
+    if (website) {
+      return res.status(200).json({ success: true })
+    }
+
+    const fields = { name, email, message }
+    if (Object.values(fields).some((value) => typeof value !== 'string' || !value.trim())) {
+      return res.status(400).json({ error: 'Please fill in your name, email and message.' })
+    }
+    if (Object.entries(fields).some(([key, value]) => value.length > MAX_LENGTH[key])) {
+      return res.status(400).json({ error: 'Your message is too long. Please shorten it and try again.' })
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Please check your email address.' })
+    }
+
+    const ip = req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim()
+    if (isRateLimited(ip)) {
+      return res.status(429).json({ error: 'Too many messages. Please try again in a few minutes.' })
     }
 
     if (!resend) {
-      return res.status(500).json({ error: 'Email service is not configured' })
+      return res.status(500).json({ error: SEND_FAILED })
     }
 
     const safeName = escapeHtml(name)
@@ -52,20 +89,22 @@ export default async function handler(req, res) {
       </div>
     `
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'ASK Creations Website <website@askcreations.studio>',
       to: 'aman@askcreations.studio',
-      subject: `New Inquiry from ${String(name).slice(0, 80)}`,
+      subject: `New Inquiry from ${name.replace(/\s+/g, ' ').slice(0, 80)}`,
       html: htmlContent,
       replyTo: email,
     })
 
     if (error) {
-      return res.status(400).json({ error: error.message })
+      console.error('Resend error:', error)
+      return res.status(502).json({ error: SEND_FAILED })
     }
 
-    return res.status(200).json({ success: true, data })
+    return res.status(200).json({ success: true })
   } catch (err) {
-    return res.status(500).json({ error: err.message || 'Internal server error' })
+    console.error('Contact form error:', err)
+    return res.status(500).json({ error: SEND_FAILED })
   }
 }

@@ -84,7 +84,7 @@ export default function AboutSection() {
           {/* Left Guideline & Bio Paragraphs */}
           <div className="pl-4 sm:pl-6 border-l border-neutral-300 flex flex-col gap-2.5 sm:gap-3.5 w-full">
             <p className="font-sans font-medium text-xs sm:text-sm md:text-[15px] lg:text-[17px] text-neutral-700 leading-relaxed tracking-normal">
-              I'm an engineering student building at the intersection of UI/UX, web development, branding, illustration, and logo design.
+              I'm a freelance designer working across UI/UX, web development, branding, illustration, and logo design.
             </p>
             <p className="font-sans font-medium text-xs sm:text-sm md:text-[15px] lg:text-[17px] text-neutral-700 leading-relaxed tracking-normal">
               I started with traditional sketching, anatomy studies, and character design, then evolved into digital product design, interaction systems, and brand storytelling.

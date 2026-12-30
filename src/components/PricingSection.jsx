@@ -145,7 +145,7 @@ export default function PricingSection() {
                 <div className="max-w-[190px] sm:max-w-[210px] z-10 -mt-6 sm:-mt-8">
                   <p className="font-clash text-base sm:text-lg leading-snug tracking-tight text-white">
                     <span className="font-semibold text-white">Design support</span>{' '}
-                    <span className="text-neutral-400 font-normal">for companies that operate at scale</span>
+                    <span className="text-neutral-400 font-normal">for startups and growing companies</span>
                   </p>
                 </div>
               </div>

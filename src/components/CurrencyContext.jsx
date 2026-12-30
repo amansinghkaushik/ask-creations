@@ -52,7 +52,7 @@ export function useCurrency() {
   return useContext(CurrencyContext)
 }
 
-// The badge in the top bar.
+// Sits beside the prices it changes.
 export function CurrencySwitcher() {
   const { currency, chooseCurrency } = useCurrency()
 
@@ -61,10 +61,10 @@ export function CurrencySwitcher() {
       aria-label="Show prices in"
       value={currency}
       onChange={(e) => chooseCurrency(e.target.value)}
-      className="h-8 shrink-0 cursor-pointer rounded-full border border-white/40 bg-black/30 px-2.5 font-clash text-xs font-semibold text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="h-9 shrink-0 cursor-pointer rounded-full border border-neutral-400 bg-white px-3 font-clash text-xs font-semibold text-black transition-colors hover:border-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
     >
       {CURRENCIES.map((code) => (
-        <option key={code} value={code} className="bg-white text-black">{code}</option>
+        <option key={code} value={code}>{code}</option>
       ))}
     </select>
   )

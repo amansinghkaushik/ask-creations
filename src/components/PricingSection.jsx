@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { CurrencyNote, useCurrency } from './CurrencyContext'
+import { CurrencyNote, CurrencySwitcher, useCurrency } from './CurrencyContext'
 import { TransitionLink } from './PageTransitionContext'
 import { RETAINER_PRICE, START_PRICES } from '../data/currency'
 import shapeImg from '../assets/Shape.png'
@@ -68,7 +68,7 @@ export default function PricingSection() {
       <div className="max-w-[985px] mx-auto w-full flex flex-col items-center">
 
         {/* Header */}
-        <div className="pricing-header flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 md:mb-14 w-full">
+        <div className="pricing-header flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 md:mb-10 w-full">
           <div className="flex flex-col gap-3">
             {/* Badge — matching ServicesSection style */}
             <div className="text-[#FF3D3D] font-clash font-semibold uppercase tracking-widest flex items-center justify-start gap-1">
@@ -105,6 +105,12 @@ export default function PricingSection() {
           <p className="font-sans font-normal text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-xs lg:text-right lg:mb-1">
             Every project is different. These are starting points — custom scopes always available.
           </p>
+        </div>
+
+        {/* One choice for both boxes below */}
+        <div className="flex w-full items-center justify-end gap-2.5 mb-4">
+          <span aria-hidden="true" className="font-sans text-xs sm:text-sm text-neutral-600">Prices in</span>
+          <CurrencySwitcher />
         </div>
 
         {/* ─── GRID ─── */}

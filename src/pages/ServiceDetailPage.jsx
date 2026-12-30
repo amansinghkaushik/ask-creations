@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
-import { CurrencyNote, useCurrency } from '../components/CurrencyContext'
+import { CurrencyNote, CurrencySwitcher, useCurrency } from '../components/CurrencyContext'
 import FAQSection from '../components/FAQSection'
 import FooterSection from '../components/FooterSection'
 import { TransitionLink } from '../components/PageTransitionContext'
@@ -57,7 +57,13 @@ export default function ServiceDetailPage() {
             <TransitionLink to="/contact" className="bg-black text-white font-clash font-semibold text-sm px-7 py-4 hover:bg-[#FF3D3D] transition-colors">
               Discuss your project
             </TransitionLink>
-            <p className="font-sans text-sm text-neutral-700">From <strong className="font-semibold text-black">{price(START_PRICES[page.slug])}</strong> {page.startScope}</p>
+            <div>
+              <div className="flex items-center gap-2.5">
+                <p className="font-sans text-sm text-neutral-700">From <strong className="font-clash font-semibold text-2xl text-black">{price(START_PRICES[page.slug])}</strong></p>
+                <CurrencySwitcher />
+              </div>
+              <p className="font-sans text-sm text-neutral-700 mt-1">{page.startScope}</p>
+            </div>
           </div>
           {page.guide && (
             <TransitionLink to={page.guide.to} className="inline-block font-sans text-sm underline underline-offset-4 mt-5 hover:text-[#FF3D3D] transition-colors">

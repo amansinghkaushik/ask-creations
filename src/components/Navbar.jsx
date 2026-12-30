@@ -3,7 +3,6 @@ import MenuButton from './MenuButton'
 import TextCycler from './TextCycler'
 import { useLocation } from 'react-router-dom'
 import { TransitionLink } from './PageTransitionContext'
-import { CurrencySwitcher } from './CurrencyContext'
 import logoSvg from '../assets/ask creations logo full.svg'
 
 function Navbar() {
@@ -14,7 +13,6 @@ function Navbar() {
   const isSubPage = location.pathname !== '/'
   const isServices = location.pathname.startsWith('/services')
   const alwaysBlack = isServices || location.pathname.startsWith('/blog') || ['/projects', '/privacy'].includes(location.pathname)
-  const showsPrices = isServices || !isSubPage
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -146,13 +144,6 @@ function Navbar() {
             >
               Contact
             </TransitionLink>
-          )}
-
-          {/* Hidden while the menu is open, where there is no room for it */}
-          {showsPrices && (
-            <div className={isOpen ? 'hidden xl:block' : ''}>
-              <CurrencySwitcher />
-            </div>
           )}
 
           <div className="transition-all duration-400 ease-in-out z-50 shrink-0">

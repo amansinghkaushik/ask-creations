@@ -4,8 +4,19 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import shapeImg from '../assets/Shape.png'
+import { attachmentProblem, FILE_TYPES } from '../data/attachments'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const fileSize = (bytes) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
+
+const readFile = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve({ name: file.name, content: reader.result.split(',')[1] })
+    reader.onerror = () => reject(new Error('Your files could not be read. Please attach them again.'))
+    reader.readAsDataURL(file)
+  })
 
 export default function ContactSection() {
   const sectionRef = useRef(null)
@@ -13,9 +24,25 @@ export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [files, setFiles] = useState([])
+  const [fileError, setFileError] = useState('')
 
   const handleChange = (e) => {
     setFormState({ ...formState, [e.target.name]: e.target.value })
+  }
+
+  const addFiles = (e) => {
+    const added = [...e.target.files].filter((file) => !files.some(({ name, size }) => name === file.name && size === file.size))
+    e.target.value = '' // so the same file can be chosen again after removing it
+    const next = [...files, ...added]
+    const problem = attachmentProblem(next)
+    setFileError(problem)
+    if (!problem) setFiles(next)
+  }
+
+  const removeFile = (file) => {
+    setFiles(files.filter((item) => item !== file))
+    setFileError('')
   }
 
   const handleSubmit = async (e) => {
@@ -26,15 +53,16 @@ export default function ContactSection() {
     const { name, email, message, website } = formState
 
     try {
+      const attached = await Promise.all(files.map(readFile))
       const response = await fetch('/api/send', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, email, message, website }),
+        body: JSON.stringify({ name, email, message, website, files: attached }),
       })
 
-      const data = await response.json()
+      const data = await response.json().catch(() => ({}))
 
       if (!response.ok) {
         throw new Error(data.error || 'Failed to send message.')
@@ -203,7 +231,7 @@ export default function ContactSection() {
                   Thanks for reaching out. I'll be in touch soon.
                 </p>
                 <button
-                  onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', message: '', website: '' }) }}
+                  onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', message: '', website: '' }); setFiles([]); setFileError('') }}
                   className="mt-4 font-clash font-semibold text-sm text-[#FF3D3D] border border-[#FF3D3D]/30 px-6 py-2.5 hover:bg-[#FF3D3D] hover:text-white transition-all duration-300 cursor-pointer"
                 >
                   Send another
@@ -234,7 +262,7 @@ export default function ContactSection() {
                     placeholder="Your Name"
                     required
                     disabled={loading}
-                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
+                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-base sm:text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
                   />
                 </div>
 
@@ -254,7 +282,7 @@ export default function ContactSection() {
                     placeholder="name@email.com"
                     required
                     disabled={loading}
-                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
+                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-base sm:text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full disabled:opacity-50"
                   />
                 </div>
 
@@ -273,8 +301,63 @@ export default function ContactSection() {
                     rows={5}
                     required
                     disabled={loading}
-                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full resize-none disabled:opacity-50"
+                    className="bg-[#222222] border border-white/[0.08] px-4 py-3.5 font-sans text-base sm:text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF3D3D]/50 transition-colors duration-300 w-full resize-none disabled:opacity-50"
                   />
+                </div>
+
+                {/* Files */}
+                <div className="flex flex-col gap-2">
+                  <span id="contact-files-label" className="font-clash font-medium text-[11px] uppercase tracking-widest text-white/60">
+                    Attachments (optional)
+                  </span>
+                  <div className="relative">
+                    <input
+                      type="file"
+                      id="contact-files"
+                      multiple
+                      accept={FILE_TYPES.map((type) => `.${type}`).join(',')}
+                      onChange={addFiles}
+                      disabled={loading}
+                      aria-labelledby="contact-files-label contact-files-button"
+                      aria-describedby="contact-files-help"
+                      className="peer sr-only"
+                    />
+                    <label
+                      id="contact-files-button"
+                      htmlFor="contact-files"
+                      className="flex items-center justify-center gap-2.5 border border-dashed border-white/25 px-4 py-3.5 font-sans text-sm text-white/80 cursor-pointer hover:border-white/60 hover:text-white peer-focus-visible:border-[#FF3D3D] peer-disabled:opacity-50 peer-disabled:cursor-default transition-colors duration-300"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4 shrink-0">
+                        <path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.9-2.9l8.5-8.4" />
+                      </svg>
+                      Attach files
+                    </label>
+                  </div>
+                  <p id="contact-files-help" className="font-sans text-xs text-white/60 leading-relaxed">
+                    Up to 3 files, 3 MB in total: PDF, Word, PowerPoint, JPG, PNG or WebP. For bigger files, paste a link in your message.
+                  </p>
+                  {fileError && <p role="alert" className="font-sans text-xs text-red-400">{fileError}</p>}
+                  {files.length > 0 && (
+                    <ul className="flex flex-col gap-2">
+                      {files.map((file) => (
+                        <li key={`${file.name}-${file.size}`} className="flex items-center gap-3 bg-[#222222] pl-4 font-sans text-sm text-white">
+                          <span className="min-w-0 truncate">{file.name}</span>
+                          <span className="shrink-0 text-xs text-white/60">{fileSize(file.size)}</span>
+                          <button
+                            type="button"
+                            onClick={() => removeFile(file)}
+                            disabled={loading}
+                            aria-label={`Remove ${file.name}`}
+                            className="ml-auto shrink-0 w-11 h-11 flex items-center justify-center text-white/60 hover:text-[#FF3D3D] cursor-pointer transition-colors"
+                          >
+                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" className="w-3 h-3">
+                              <path d="M2 2l8 8M10 2l-8 8" />
+                            </svg>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
                 {/* Spam trap: people never see this field, bots fill it in */}

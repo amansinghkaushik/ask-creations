@@ -12,7 +12,7 @@ const sections = [
   {
     title: 'When you contact me',
     text: [
-      'The contact form collects your name, email address and message. I use them only to reply to you and discuss your project. The form is delivered to my inbox by Resend, an email service.',
+      'The contact form collects your name, email address, message and any files you attach. I use them only to reply to you and discuss your project. The form is delivered to my inbox by Resend, an email service.',
       'To block spam, the form also checks your IP address for a few minutes. It is not added to your message.',
       'If you email me or message me on WhatsApp instead, those services handle your message under their own policies.',
     ],

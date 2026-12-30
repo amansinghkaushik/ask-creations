@@ -57,16 +57,22 @@ export function CurrencySwitcher() {
   const { currency, chooseCurrency } = useCurrency()
 
   return (
-    <select
-      aria-label="Show prices in"
-      value={currency}
-      onChange={(e) => chooseCurrency(e.target.value)}
-      className="h-9 shrink-0 cursor-pointer rounded-full border border-neutral-400 bg-white px-3 font-clash text-xs font-semibold text-black transition-colors hover:border-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-    >
-      {CURRENCIES.map((code) => (
-        <option key={code} value={code}>{code}</option>
-      ))}
-    </select>
+    <span className="relative inline-flex shrink-0">
+      <select
+        aria-label="Show prices in"
+        value={currency}
+        onChange={(e) => chooseCurrency(e.target.value)}
+        className="h-9 cursor-pointer appearance-none rounded-full border border-neutral-400 bg-white pl-4 pr-9 font-clash text-xs font-semibold leading-none text-black transition-colors hover:border-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      >
+        {CURRENCIES.map((code) => (
+          <option key={code} value={code}>{code}</option>
+        ))}
+      </select>
+      {/* The browser's own arrow sits too close to the edge */}
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-3 w-3 -translate-y-1/2 text-black">
+        <path d="M2.5 4.5 6 8l3.5-3.5" />
+      </svg>
+    </span>
   )
 }
 

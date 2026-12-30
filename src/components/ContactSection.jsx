@@ -1,5 +1,5 @@
 import { TransitionLink } from './PageTransitionContext'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -26,6 +26,12 @@ export default function ContactSection() {
   const [errorMessage, setErrorMessage] = useState('')
   const [files, setFiles] = useState([])
   const [fileError, setFileError] = useState('')
+
+  // The result shows at the top of the form, which can be off screen after pressing Send.
+  const resultRef = useRef(null)
+  useEffect(() => {
+    if (submitted || errorMessage) resultRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [submitted, errorMessage])
 
   const handleChange = (e) => {
     setFormState({ ...formState, [e.target.name]: e.target.value })
@@ -220,7 +226,7 @@ export default function ContactSection() {
             </div>
 
             {submitted ? (
-              <div role="status" className="flex flex-col items-center justify-center py-14 gap-4">
+              <div ref={resultRef} role="status" className="flex flex-col items-center justify-center py-14 gap-4">
                 <div className="w-14 h-14 rounded-full bg-[#FF3D3D]/10 flex items-center justify-center mb-2">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#FF3D3D" strokeWidth="2" className="w-7 h-7">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -241,7 +247,7 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
                 {errorMessage && (
-                  <div role="alert" className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans rounded">
+                  <div ref={resultRef} role="alert" className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans rounded">
                     {errorMessage}
                   </div>
                 )}

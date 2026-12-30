@@ -75,6 +75,8 @@ export default function ContactSection() {
       }
 
       setSubmitted(true)
+      // Count the enquiry in Google Analytics, without anything the visitor typed. Skips spam bots.
+      if (!website) window.gtag?.('event', 'generate_lead', { method: 'contact_form' })
     } catch (err) {
       console.error('Failed to send email:', err)
       setErrorMessage(err.message || 'Failed to send message. Please try again.')

@@ -20,7 +20,7 @@ const sections = [
   {
     title: 'Cookies and analytics',
     text: [
-      'I use Google Analytics to understand how visitors use this site, such as which pages they view. It sets analytics cookies only if you allow them in the cookie banner.',
+      'I use Google Analytics to understand how visitors use this site, such as which pages they view and when a contact form message is sent. It never receives what you write in the form. It sets analytics cookies only if you allow them in the cookie banner.',
       'If you decline, no analytics cookies are set. Google may still receive basic signals without cookies, such as that a page was opened.',
       'CookieHub shows the banner and remembers your choice. You can change it at any time with the shield button in the bottom corner. Your browser also remembers, until you close the tab, that the opening animation has played.',
       'If you pick a currency for prices, your browser remembers it. Before that, the site guesses one from your device\u2019s time zone. That guess stays in your browser.',

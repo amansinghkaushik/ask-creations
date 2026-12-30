@@ -67,7 +67,7 @@ export default function FooterSection() {
 
             {/* Bio statement */}
             <p className="font-clash font-semibold text-lg sm:text-xl text-white/90 leading-snug max-w-md">
-              Always open to new projects and collaborations — drop a line if you'd like to connect.
+              Always open to new projects and collaborations. Drop a line if you'd like to connect.
             </p>
           </div>
 

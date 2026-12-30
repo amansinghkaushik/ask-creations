@@ -103,7 +103,7 @@ export default function PricingSection() {
           </div>
 
           <p className="font-sans font-normal text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-xs lg:text-right lg:mb-1">
-            Every project is different. These are starting points — custom scopes always available.
+            Every project is different. These are starting points. Custom scopes are always available.
           </p>
         </div>
 
@@ -271,7 +271,7 @@ export default function PricingSection() {
         {/* Bottom note */}
         <p className="mt-6 text-center font-sans text-xs text-neutral-500">
           Need something fully custom?{' '}
-          <TransitionLink to="/contact" className="text-[#FF3D3D] hover:underline transition-colors">
+          <TransitionLink to="/contact" className="text-[#D41F1F] underline underline-offset-4 hover:text-black transition-colors">
             Let's talk →
           </TransitionLink>
         </p>

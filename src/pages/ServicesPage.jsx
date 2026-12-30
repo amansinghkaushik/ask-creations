@@ -63,9 +63,14 @@ export default function ServicesPage() {
           <h1 className="font-clash font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[110px] xl:text-[130px] text-black leading-[0.9] tracking-tight shrink-0">
             Services
           </h1>
-          <p className="font-sans text-sm sm:text-base text-neutral-500 max-w-xs leading-relaxed md:pb-2">
-            My design capabilities are applied with clarity and intent. Structured to support both focused work and long-term needs.
-          </p>
+          <div className="max-w-xs md:pb-2">
+            <p className="font-sans text-sm sm:text-base text-neutral-500 leading-relaxed">
+              My design capabilities are applied with clarity and intent. Structured to support both focused work and long-term needs.
+            </p>
+            <TransitionLink to="/contact" className="inline-block bg-black text-white font-clash font-semibold text-sm px-7 py-4 mt-5 hover:bg-[#FF3D3D] transition-colors">
+              Discuss your project
+            </TransitionLink>
+          </div>
         </div>
 
         {/* 2-col card grid */}

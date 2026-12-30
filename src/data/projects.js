@@ -1,3 +1,4 @@
+import { slideAlts } from './slideAlts'
 import sundarbanImg from '../assets/sundarban.webp'
 import pawwfyImg from '../assets/pawwfy.webp'
 import mworldImg from '../assets/mworld.webp'
@@ -24,13 +25,13 @@ export function getSlides(slug) {
   return Object.keys(slideFiles)
     .filter((path) => path.includes(`/case-studies/${slug}/`))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((path) => {
+    .map((path, i) => {
       const small = (width) =>
         smallFiles[path.replace('/case-studies/', '/case-studies-small/').replace(/\.\w+$/, `-${width}.webp`)]
       const src = slideFiles[path]
       const thumb = small(800) ?? src
       const srcSet = small(800) && small(1280) ? `${small(800)} 800w, ${small(1280)} 1280w, ${src} 2560w` : undefined
-      return { src, thumb, srcSet }
+      return { src, thumb, srcSet, alt: slideAlts[slug]?.[i] }
     })
 }
 

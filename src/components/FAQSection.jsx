@@ -102,11 +102,11 @@ export default function FAQSection({ items }) {
           <div className="mt-6 flex items-center">
             <TransitionLink
               to="/contact#contact"
-              className="text-[#FF3D3D] font-clash font-semibold text-sm tracking-wide inline-flex items-center gap-1 hover:text-black transition-colors group"
+              className="text-[#D41F1F] font-clash font-semibold text-sm tracking-wide inline-flex items-center gap-1 hover:text-black transition-colors group"
             >
               <div className="self-start flex items-center justify-center shrink-0">
                 <span
-                  className="w-2 h-2 rotate-270 bg-[#FF3D3D] group-hover:bg-black transition-colors inline-block shrink-0"
+                  className="w-2 h-2 rotate-270 bg-[#D41F1F] group-hover:bg-black transition-colors inline-block shrink-0"
                   style={{
                     maskImage: `url(${shapeImg})`,
                     WebkitMaskImage: `url(${shapeImg})`,

@@ -42,9 +42,9 @@ export const servicePages = [
       ],
     },
     deliverables: [
-      { title: 'User flows', text: 'The path from first open to the main task, mapped before I draw any screens.' },
-      { title: 'Every screen', text: 'Designed in Figma, including the empty, error and loading states.' },
-      { title: 'Design system', text: 'Colours, type, spacing and reusable components, so new screens match the old ones.' },
+      { title: 'User flows', text: 'The path from first open to the main task, mapped before I design any pages.' },
+      { title: 'Every app page', text: 'Designed in Figma, including how it looks while loading, when it\'s empty and when something goes wrong.' },
+      { title: 'Design system', text: 'Colours, text styles, spacing and reusable parts, so new pages match the old ones.' },
       { title: 'Try it on your phone', text: 'Your pages linked together, so you can tap through the app before anyone builds it.' },
     ],
     extras: 'animation and building the app.',
@@ -55,7 +55,7 @@ export const servicePages = [
     ],
     faqs: [
       { question: 'Do you design for both iOS and Android?', answer: 'Yes. Metric, for example, was built for Android and also runs on iPhone.' },
-      { question: 'Can you improve an app that already exists?', answer: 'Yes. Send me a link or some screenshots and tell me where people get stuck. I look at the flow first, then the screens.' },
+      { question: 'Can you improve an app that already exists?', answer: 'Yes. Send me a link or some screenshots and tell me where people get stuck. I look at the flow first, then the pages.' },
       revisions,
       notSure,
       timeZones,

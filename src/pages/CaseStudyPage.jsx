@@ -270,7 +270,7 @@ function CaseStudy({ project }) {
           <div className="min-w-0 w-full lg:py-8">
             <div ref={slidesContainerRef} className="max-w-[1100px] mx-auto">
               {slides.length > 0 ? (
-                slides.map(({ src, srcSet }, i) => (
+                slides.map(({ src, srcSet, alt }, i) => (
                   <Fragment key={src}>
                     <div
                       ref={(el) => {
@@ -281,7 +281,7 @@ function CaseStudy({ project }) {
                         src={src}
                         srcSet={srcSet}
                         sizes="(min-width: 1640px) 1100px, (min-width: 1024px) calc(100vw - 470px), 100vw"
-                        alt={`${project.title} case study, slide ${i + 1} of ${slides.length}`}
+                        alt={alt ?? `${project.title} case study, slide ${i + 1} of ${slides.length}`}
                         loading={i < 2 ? 'eager' : 'lazy'}
                         decoding="async"
                         className="block w-full h-auto"

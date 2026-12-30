@@ -259,7 +259,7 @@ export default function ServicesSection() {
                     className={`font-clash text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-normal transition-all duration-300 ${
                       isActive
                         ? 'text-white font-semibold ml-4'
-                        : 'text-neutral-700 font-medium hover:text-neutral-400'
+                        : 'text-[#666] font-medium hover:text-neutral-400'
                     }`}
                   >
                     {service.to ? <TransitionLink to={service.to}>{service.name}</TransitionLink> : service.name}

@@ -92,3 +92,48 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Cookie banner: compact on phones, so it does not cover the page's main button.
+   CookieHub's own styles use !important, so these must too. */
+@media (max-width: 640px) {
+  #ch2-dialog.ch2-dialog {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 16px !important;
+  }
+  #ch2-dialog .ch2-dialog-content {
+    padding: 0 !important;
+  }
+  #ch2-dialog .ch2-dialog-content h2 {
+    margin: 0 0 4px !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+  #ch2-dialog .ch2-dialog-content p {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  #ch2-dialog .ch2-dialog-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+  }
+  #ch2-dialog .ch2-dialog-actions .ch2-btn {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+  #ch2-dialog .ch2-dialog-actions .ch2-open-settings-btn {
+    grid-column: 1 / -1;
+  }
+}

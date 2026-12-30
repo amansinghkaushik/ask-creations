@@ -23,6 +23,11 @@
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', loadCookieHub);
         } else {
+          // Send the banner's link to this site's own privacy page.
+          var link = window.__cookiehub?.settings?.ui?.links?.[0];
+          if (link) link.url = '/privacy';
+          var dialog = window.__cookiehub?.elements?.dialog;
+          if (dialog?.line3) dialog.line3 = dialog.line3.replace('{{link}}', 'Read the privacy policy');
           window.cookiehub.load({});
         }
       }

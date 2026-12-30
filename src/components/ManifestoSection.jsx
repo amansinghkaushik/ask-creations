@@ -140,9 +140,9 @@ export default function ManifestoSection() {
 
           {/* Paragraph 3 Wrapper */}
           <div className="manifesto-wrap-3 w-full flex justify-center items-center">
-            <h3 ref={p3TextRef} className="manifesto-para-3 font-clash font-medium text-3xl sm:text-4xl md:text-[46px] text-black tracking-tight pt-6 md:pt-8">
+            <h2 ref={p3TextRef} className="manifesto-para-3 font-clash font-medium text-3xl sm:text-4xl md:text-[46px] text-black tracking-tight pt-6 md:pt-8">
               Leave yours.
-            </h3>
+            </h2>
           </div>
         </div>
       </div>

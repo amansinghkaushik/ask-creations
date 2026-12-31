@@ -26,7 +26,7 @@ export default function PageMeta() {
     setTag('meta[property="og:description"]', 'meta', { property: 'og:description', content: meta.description })
 
     setTag('meta[property="og:type"]', 'meta', { property: 'og:type', content: meta.type ?? 'website' })
-    setTag('meta[property="og:image"]', 'meta', { property: 'og:image', content: meta.image ?? `${SITE_URL}/og-image.jpg` })
+    setTag('meta[property="og:image"]', 'meta', { property: 'og:image', content: meta.image ?? `${SITE_URL}/og-image.jpg?v=2` })
 
     if (known) {
       const url = SITE_URL + path

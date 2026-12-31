@@ -172,6 +172,19 @@
     height: auto;
     border-radius: 20px;
   }
+  .sheet {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .sheet>svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: 'Clash Display',sans-serif;
+  }
+  .sheet>.tall {
+    display: none;
+  }
   .photo:has([src*=pawffy]) {
     max-width: 760px;
   }
@@ -207,6 +220,15 @@
     .stage {
       padding: 24px 18px;
       border-radius: 16px;
+    }
+    .sheet {
+      border-radius: 16px;
+    }
+    .sheet>.wide {
+      display: none;
+    }
+    .sheet>.tall {
+      display: block;
     }
     .ten ol {
       grid-template-columns: repeat(3,1fr);

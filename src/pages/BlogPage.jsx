@@ -22,10 +22,10 @@ export default function BlogPage() {
             <li key={post.slug} className="border-b border-neutral-200">
               <TransitionLink to={`/blog/${post.slug}`} className="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center py-8 md:py-10">
                 <img
-                  src={`/blog/${post.slug}/share.jpg`}
+                  src={`/blog/${post.slug}/cover-800.jpg`}
                   alt=""
-                  width="1200"
-                  height="630"
+                  width="800"
+                  height="600"
                   className="md:col-span-5 w-full h-auto rounded-xl"
                 />
                 <div className="md:col-span-7">

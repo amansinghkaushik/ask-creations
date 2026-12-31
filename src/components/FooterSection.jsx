@@ -113,10 +113,10 @@ export default function FooterSection() {
           <a href="https://www.behance.net/amankaushik12" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
             Behance
           </a>
-          <a href="https://www.instagram.com/aman_singh_kaushik_/" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
+          <a href="https://www.instagram.com/askcreations.studio/" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
             Instagram
           </a>
-          <a href="https://www.linkedin.com/in/amansinghkaushik/" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
+          <a href="https://www.linkedin.com/company/askcreations/" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">
             LinkedIn
           </a>
           <a href="https://github.com/amansinghkaushik" target="_blank" rel="noreferrer" className="hover:text-[#FF3D3D] transition-colors">

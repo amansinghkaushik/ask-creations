@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { TransitionLink, usePageTransition } from '../components/PageTransitionContext'
 import { getSlides, projects } from '../data/projects'
 import MotionSection from '../components/MotionSection'
+import { clubhouseStory } from '../components/ClubhouseStory'
 import { pawffyStory } from '../components/PawffyStory'
 
 export default function CaseStudyPage() {
@@ -19,7 +20,7 @@ const lerp = (a, b, t) => a + (b - a) * t
 // Editorial 3-column layout: sticky project info on the left, scrollable slides
 // in the center, and a smoothly gliding thumbnail minimap on the right.
 // Written sections per case study, keyed by the slide number they follow.
-const stories = { pawffy: pawffyStory }
+const stories = { clubhouse: clubhouseStory, pawffy: pawffyStory }
 
 function CaseStudy({ project }) {
   const story = stories[project.slug]

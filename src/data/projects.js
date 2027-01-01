@@ -1,3 +1,4 @@
+import slideSizes from 'virtual:slide-sizes'
 import { slideAlts } from './slideAlts'
 import sundarbanImg from '../assets/sundarban.webp'
 import pawwfyImg from '../assets/pawwfy.webp'
@@ -31,7 +32,8 @@ export function getSlides(slug) {
       const src = slideFiles[path]
       const thumb = small(800) ?? src
       const srcSet = small(800) && small(1280) ? `${small(800)} 800w, ${small(1280)} 1280w, ${src} 2560w` : undefined
-      return { src, thumb, srcSet, alt: slideAlts[slug]?.[i] }
+      const [width, height] = slideSizes[path.split('/case-studies/')[1]] ?? []
+      return { src, thumb, srcSet, width, height, alt: slideAlts[slug]?.[i] }
     })
 }
 

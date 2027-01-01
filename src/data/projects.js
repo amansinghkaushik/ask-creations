@@ -136,6 +136,60 @@ export const projects = [
       { label: 'Services', value: 'Mobile UI · UX · Branding' },
       { label: 'Scope', value: 'Customer & Provider App' },
     ],
+    // Text shown after the slide with that number. Every fact is from Aman: see my-site/experience.md.
+    story: {
+      3: [
+        {
+          title: 'Where the project started',
+          text: [
+            'Pawffy is a pet care app that connects pet owners with vets, groomers, walkers and trainers, and helps people adopt. When the client came to me, some screens already existed, but the layout and visual direction weren\u2019t what they wanted. Most of the flow was half finished, and nothing covered what happens when something goes wrong.',
+            'I took what context I could from those screens and started the design from scratch.',
+          ],
+        },
+        {
+          title: 'Mapping it before drawing it',
+          text: [
+            'I mapped the user flows first. Pawffy has five user roles across two sides: pet owners looking for care, and the people who provide it. Each role needed a complete path through the app before I designed any pages.',
+          ],
+        },
+      ],
+      5: [
+        {
+          title: 'The new look',
+          text: [
+            'I chose bright orange because it feels warm and comforting, with some enthusiasm in it too. Black makes it stand out even more. The big, bold type carries the same energy as having a healthy pet.',
+            'The cut-out animal photos are there because pet owners can relate to them. I wanted people to feel attached to the app and safe using it.',
+            'Charcoal and white complete the palette, and the typefaces are Clash Display and Inter. Orange also marks the main actions, such as the button that moves a booking forward. I designed the app in light and dark mode.',
+          ],
+        },
+      ],
+      13: [
+        {
+          title: 'Booking was the hardest part',
+          text: [
+            'A walk, a grooming session and a vet visit don\u2019t need the same details. At first I didn\u2019t know what each service had to ask for, so I studied other apps and used AI to help with the research.',
+            'I designed separate booking flows for vets, groomers, walkers, trainers and adoption. The vet booking goes one decision at a time:',
+          ],
+          steps: [
+            'Choose the type of appointment and see its price',
+            'Pick a date and time',
+            'Select a saved pet, or add a new one',
+            'Say why you\u2019re visiting, which symptoms the pet has and when they started',
+            'Check the details before you pay',
+          ],
+          after: 'The vet gets the symptoms before the appointment, and the owner can go back and edit the details before paying.',
+        },
+      ],
+      16: [
+        {
+          title: 'What I delivered',
+          text: [
+            'The project took eight weeks. I designed the logo, the visual identity and both sides of the app. That came to nearly 200 phone screens, including light and dark versions, and a Figma design system with more than 40 components.',
+            'The same client later came back with a second project.',
+          ],
+        },
+      ],
+    },
   },
   { slug: 'sundarban', title: 'Sundarban', img: sundarbanImg, srcSet: `${sundarbanSmall} 800w, ${sundarbanImg} 1600w`, alt: 'Sundarban mockup', liveUrl: 'https://sundarban-portfolio.vercel.app' },
 ]

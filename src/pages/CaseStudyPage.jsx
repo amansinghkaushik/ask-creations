@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { TransitionLink, usePageTransition } from '../components/PageTransitionContext'
 import { getSlides, projects } from '../data/projects'
 import MotionSection from '../components/MotionSection'
+import StorySection from '../components/StorySection'
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
@@ -290,6 +291,7 @@ function CaseStudy({ project }) {
                     {project.motion && i + 1 === project.motion.insertAfter && (
                       <MotionSection motion={project.motion} />
                     )}
+                    {project.story?.[i + 1] && <StorySection blocks={project.story[i + 1]} />}
                   </Fragment>
                 ))
               ) : (

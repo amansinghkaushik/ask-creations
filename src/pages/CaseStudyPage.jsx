@@ -3,7 +3,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { TransitionLink, usePageTransition } from '../components/PageTransitionContext'
 import { getSlides, projects } from '../data/projects'
 import MotionSection from '../components/MotionSection'
-import StorySection from '../components/StorySection'
+import { pawffyStory } from '../components/PawffyStory'
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
@@ -18,7 +18,11 @@ const lerp = (a, b, t) => a + (b - a) * t
 
 // Editorial 3-column layout: sticky project info on the left, scrollable slides
 // in the center, and a smoothly gliding thumbnail minimap on the right.
+// Written sections per case study, keyed by the slide number they follow.
+const stories = { pawffy: pawffyStory }
+
 function CaseStudy({ project }) {
+  const story = stories[project.slug]
   const slides = getSlides(project.slug)
   const studies = projects.filter((p) => p.caseStudy)
   const next = studies[(studies.findIndex((p) => p.slug === project.slug) + 1) % studies.length]
@@ -291,7 +295,7 @@ function CaseStudy({ project }) {
                     {project.motion && i + 1 === project.motion.insertAfter && (
                       <MotionSection motion={project.motion} />
                     )}
-                    {project.story?.[i + 1] && <StorySection blocks={project.story[i + 1]} />}
+                    {story?.[i + 1]}
                   </Fragment>
                 ))
               ) : (

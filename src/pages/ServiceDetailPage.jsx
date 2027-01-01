@@ -98,6 +98,11 @@ export default function ServiceDetailPage() {
           <h2 className="lg:col-span-4 font-clash font-medium text-3xl sm:text-4xl tracking-tight">{page.story.title}</h2>
           <div className="lg:col-span-8 max-w-2xl space-y-5 font-sans text-base sm:text-lg text-neutral-700 leading-relaxed">
             {page.story.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {page.story.more && (
+              <TransitionLink to={page.story.more.to} className="inline-block text-sm text-black underline underline-offset-4 hover:text-[#FF3D3D] transition-colors">
+                {page.story.more.text}
+              </TransitionLink>
+            )}
           </div>
         </section>
 

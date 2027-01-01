@@ -40,6 +40,7 @@ export const servicePages = [
         'I needed a weight and calorie tracker and could not find one I liked. The apps I tried were crowded with features and paywalls, they looked boring, and nothing about them made me want to log every day. People around me had the same problem.',
         'So I made Metric, where one button logs either weight or food. The weight dial took 11 rounds because the first one felt generic. When people tested the app, logging food was too slow and their workouts did not count, so I added a barcode scanner and health app sync.',
       ],
+      more: { to: '/blog/app-design-before-development', text: 'When to pay for app design before you build' },
     },
     deliverables: [
       { title: 'User flows', text: 'The path from first open to the main task, mapped before I design any pages.' },

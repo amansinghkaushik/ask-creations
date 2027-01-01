@@ -4,6 +4,7 @@ import { TransitionLink, usePageTransition } from '../components/PageTransitionC
 import { getSlides, projects } from '../data/projects'
 import MotionSection from '../components/MotionSection'
 import { clubhouseStory } from '../components/ClubhouseStory'
+import { mworldStory } from '../components/MworldStory'
 import { pawffyStory } from '../components/PawffyStory'
 
 export default function CaseStudyPage() {
@@ -20,7 +21,7 @@ const lerp = (a, b, t) => a + (b - a) * t
 // Editorial 3-column layout: sticky project info on the left, scrollable slides
 // in the center, and a smoothly gliding thumbnail minimap on the right.
 // Written sections per case study, keyed by the slide number they follow.
-const stories = { clubhouse: clubhouseStory, pawffy: pawffyStory }
+const stories = { clubhouse: clubhouseStory, mworld: mworldStory, pawffy: pawffyStory }
 
 function CaseStudy({ project }) {
   const story = stories[project.slug]

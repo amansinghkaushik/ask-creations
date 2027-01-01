@@ -38,6 +38,14 @@
   font-display: swap;
 }
 
+/* Pixel lettering in the M-World case study (open licence). Only loads on that page. */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/files/pixelify-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* Stand-in shown until Clash Display loads, sized to match it so headlines do not re-wrap. */
 @font-face {
   font-family: 'Clash Fallback';
@@ -136,4 +144,8 @@
   #ch2-dialog .ch2-dialog-actions .ch2-open-settings-btn {
     grid-column: 1 / -1;
   }
+}
+
+.font-pixelify {
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
 }

@@ -71,7 +71,7 @@ export default function PricingSection() {
         <div className="pricing-header flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 md:mb-10 w-full">
           <div className="flex flex-col gap-3">
             {/* Badge — matching ServicesSection style */}
-            <div className="text-[#FF3D3D] font-clash font-semibold uppercase tracking-widest flex items-center justify-start gap-1">
+            <div className="text-[#E02424] font-clash font-semibold uppercase tracking-widest flex items-center justify-start gap-1">
               <div className="self-end pt-0.5 flex items-center justify-center shrink-0">
                 <span
                   className="w-2 h-2 bg-[#FF3D3D] rotate-180 inline-block shrink-0"

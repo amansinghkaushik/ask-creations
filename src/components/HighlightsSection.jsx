@@ -60,7 +60,7 @@ export default function HighlightsSection() {
       <div className="max-w-[1440px] mx-auto flex flex-col items-center">
         {/* Section Header Div Wrapper */}
         <div className="highlights-header flex flex-col items-center">
-          <div className="text-[#FF3D3D] font-clash font-semibold uppercase tracking-widest mb-4 flex items-center justify-center gap-1">
+          <div className="text-[#E02424] font-clash font-semibold uppercase tracking-widest mb-4 flex items-center justify-center gap-1">
             <div className="self-end pt-0.5 flex items-center justify-center shrink-0">
               <span
                 className="w-2 h-2 bg-[#FF3D3D] rotate-180 inline-block shrink-0"

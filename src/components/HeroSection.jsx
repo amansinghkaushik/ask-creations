@@ -222,24 +222,24 @@ export default function HeroSection({ ready = false }) {
         </div>
 
         {/* Layer 1.9: Center Horizontal Services Bar */}
-        <div className="absolute top-[48%] xl:top-[40%] -translate-y-1/2 w-full px-4 sm:px-6 md:px-10 lg:px-12 z-20 flex justify-between items-center text-neutral-200 font-clash font-semibold text-[10px] sm:text-xs md:text-xs lg:text-sm tracking-wide uppercase overflow-hidden py-2 gap-1 sm:gap-2">
+        <div className="absolute top-[48%] xl:top-[40%] -translate-y-1/2 w-full px-4 sm:px-6 md:px-10 lg:px-12 z-20 flex justify-between items-center text-white font-clash font-semibold text-[10px] sm:text-xs md:text-xs lg:text-sm tracking-wide uppercase overflow-hidden py-2 gap-1 sm:gap-2">
           <div className="overflow-hidden inline-block">
-            <span className="hero-services-item inline-block hover:text-white transition-colors duration-300 cursor-pointer">
+            <span className="hero-services-item inline-block">
               Brand Identity
             </span>
           </div>
           <div className="overflow-hidden inline-block">
-            <span className="hero-services-item inline-block hover:text-white transition-colors duration-300 cursor-pointer">
+            <span className="hero-services-item inline-block">
               Web & App Experiences
             </span>
           </div>
           <div className="overflow-hidden inline-block">
-            <span className="hero-services-item inline-block hover:text-white transition-colors duration-300 cursor-pointer">
+            <span className="hero-services-item inline-block">
               Corporate Design
             </span>
           </div>
           <div className="overflow-hidden inline-block">
-            <span className="hero-services-item inline-block hover:text-white transition-colors duration-300 cursor-pointer">
+            <span className="hero-services-item inline-block">
               Digital Presence
             </span>
           </div>

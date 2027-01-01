@@ -59,14 +59,14 @@ export default function MotionSection({ motion }) {
             {details.map((d) => (
               <li key={d.title} className="border-t border-white/10 pt-4">
                 <p className="font-clash font-semibold text-sm">{d.title}</p>
-                <p className="mt-1 font-sans text-sm text-neutral-400 leading-relaxed">{d.text}</p>
+                <p className="mt-1 font-sans text-sm text-neutral-300 leading-relaxed">{d.text}</p>
               </li>
             ))}
           </ul>
 
           {chapters.length > 0 && (
             <div className="mt-12">
-              <p className="font-clash font-semibold text-xs uppercase tracking-[0.2em] text-neutral-400">
+              <p className="font-clash font-semibold text-xs uppercase tracking-[0.2em] text-neutral-300">
                 Jump to
               </p>
               <ol className="mt-4 flex flex-wrap gap-2">
@@ -109,7 +109,7 @@ export default function MotionSection({ motion }) {
               className="block w-full rounded-[2.4rem] bg-black aspect-[1180/2556] object-cover"
             />
           </div>
-          <p className="mt-5 text-center font-sans text-xs text-neutral-400">
+          <p className="mt-5 text-center font-sans text-xs text-neutral-300">
             Recorded on device from the working build
           </p>
         </div>

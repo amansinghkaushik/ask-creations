@@ -1,79 +1,40 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
 
-function TextCycler() {
-  const texts = ['ASK/CR8®', 'Digital Creator & Art Director']
-  const [index, setIndex] = useState(0)
+const texts = ['ASK/CR8®', 'Digital Creator & Art Director']
+
+// Swaps between two lines: the old one slides up and fades, the new one slides in from below.
+export default function TextCycler() {
+  const lineRef = useRef(null)
 
   useEffect(() => {
+    const line = lineRef.current
+    let index = 0
+    gsap.fromTo(line, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 })
+
     const interval = setInterval(() => {
-      setIndex((current) => (current + 1) % texts.length)
+      gsap.to(line, {
+        y: -24,
+        opacity: 0,
+        duration: 0.5,
+        onComplete: () => {
+          index = (index + 1) % texts.length
+          line.textContent = texts[index]
+          gsap.fromTo(line, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 })
+        },
+      })
     }, 5500)
 
-    return () => clearInterval(interval)
+    return () => {
+      clearInterval(interval)
+      gsap.killTweensOf(line)
+      line.textContent = texts[0]
+    }
   }, [])
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.025,
-        delayChildren: 0,
-        staggerDirection: -1,
-      },
-    },
-    exit: {
-      opacity: 0,
-      transition: {
-        staggerChildren: 0.025,
-        staggerDirection: 1,
-      },
-    },
-  }
-
-  const lineVariants = {
-    hidden: { y: 24 },
-    visible: {
-      y: 0,
-      transition: { duration: 0.5 },
-    },
-    exit: {
-      y: -24,
-      transition: { duration: 0.5 },
-    },
-  }
-
-  const lines = texts[index].split('\n')
 
   return (
     <div className="font-inter font-semibold text-[16px] text-[#ffffff] overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`text_${index}`}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          className="inline-block"
-        >
-          {lines.map((line, i) => (
-            <motion.div key={i} variants={lineVariants} className="inline-block">
-              {line}
-            </motion.div>
-          ))}
-        </motion.div>
-      </AnimatePresence>
+      <div ref={lineRef} className="inline-block">{texts[0]}</div>
     </div>
   )
 }
-
-export default TextCycler
-
-
-
-
-
-
-
-

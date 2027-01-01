@@ -4,13 +4,16 @@ import { flushSync } from 'react-dom'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
+import { preloadPage } from './pages'
 import gsap from 'gsap'
-import { MotionConfig } from 'framer-motion'
 
 // People who ask for reduced motion see the finished state at once instead of the animations.
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.globalTimeline.timeScale(1000)
 }
+
+// Fetch the code for this page first, so the swap below never shows an empty screen.
+await preloadPage(window.location.pathname).catch(() => {})
 
 const container = document.getElementById('root')
 const root = createRoot(container)
@@ -19,11 +22,9 @@ const root = createRoot(container)
 flushSync(() => {
   root.render(
     <StrictMode>
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </MotionConfig>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </StrictMode>,
   )
 })

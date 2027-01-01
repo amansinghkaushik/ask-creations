@@ -1,6 +1,7 @@
 import { createContext, useContext, useRef, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
+import { preloadPage } from '../pages'
 
 const PageTransitionContext = createContext({
   navigateWithTransition: () => {},
@@ -49,6 +50,7 @@ export function PageTransitionProvider({ children }) {
 
     isAnimatingRef.current = true
     const overlay = overlayRef.current
+    const pageReady = preloadPage(targetPath).then(() => true, () => false)
 
     // Step 1: Slide black box DOWN from top (-100% -> 0%)
     gsap.fromTo(
@@ -58,7 +60,13 @@ export function PageTransitionProvider({ children }) {
         yPercent: 0,
         duration: 0.45,
         ease: 'power3.inOut',
-        onComplete: () => {
+        onComplete: async () => {
+          // If the page's code cannot load (for example after a new release), open it the normal way.
+          if (!(await pageReady)) {
+            window.location.assign(to)
+            return
+          }
+
           // Change route & scroll to top while screen is completely black
           navigate(to)
           window.scrollTo(0, 0)
@@ -116,8 +124,13 @@ export function TransitionLink({ to, className, children, onClick, ...props }) {
     navigateWithTransition(to)
   }
 
+  // Start fetching the page's code as soon as someone points at or touches the link.
+  const prepare = () => {
+    if (to?.startsWith('/')) preloadPage(to.split('#')[0]).catch(() => {})
+  }
+
   return (
-    <a href={to} onClick={handleClick} className={className} {...props}>
+    <a href={to} onClick={handleClick} onPointerEnter={prepare} onFocus={prepare} className={className} {...props}>
       {children}
     </a>
   )

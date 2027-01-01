@@ -33,7 +33,15 @@
       }
     </script>
     <script async src="https://cdn.cookiehub.eu/c2/7c561c33.js" onload="loadCookieHub()"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PTBNNF0TCG"></script>
+    <script>
+      // Analytics is a large download, so it waits until the page itself has loaded.
+      window.addEventListener('load', function () {
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-PTBNNF0TCG';
+        document.head.appendChild(script);
+      });
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/Asklogo.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
